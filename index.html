@@ -11,9 +11,9 @@
 <link rel="stylesheet" href="lib/leaflet.css">
 <style>
 :root{--ink:#13283b;--ink-2:#4a5d6e;--ink-3:#627382;--paper:#f5f6f3;--panel:#fff;--line:#dfe3df;--line-2:#eceeea;--signal:#c8541f;--signal-ink:#a8430f;--signal-soft:#fbe9df;--sea:#1d5f7a;--sea-soft:#e2eef3;--ok:#2c7a4f;--ok-soft:#e1f1e7;--warn:#8a5700;--warn-soft:#fbf0d8;--mute:#c9d0d4;
---d0:#aeb9c0;--d1:#eda47f;--d2:#cf5f2a;--d3:#7e2c0c;--dn:#dfe4e6;--sD:#b03a12;--sB:#dc9f0a;--sd:#eda988;--sP:#2b7fc0;--mapsea:#dbe6ea;--land:#f7f8f5;--top:#13283b;--r:10px;--font:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;color-scheme:light}
+--d0:#aeb9c0;--d1:#eda47f;--d2:#cf5f2a;--d3:#7e2c0c;--dn:#dfe4e6;--sD:#b03a12;--sB:#dc9f0a;--sd:#eda988;--sP:#2b7fc0;--p0:#a3cbdc;--p1:#6fa9c3;--p2:#3f84a3;--p3:#1d5f7a;--p4:#0a3242;--mapsea:#dbe6ea;--land:#f7f8f5;--top:#13283b;--r:10px;--font:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--ink:#e6ecf0;--ink-2:#aab7c2;--ink-3:#8b99a5;--paper:#10171d;--panel:#172129;--line:#2a3640;--line-2:#212c35;--signal:#f08a55;--signal-ink:#f08a55;--signal-soft:#3a2418;--sea:#6fb3cf;--sea-soft:#16303b;--ok:#6cc596;--ok-soft:#15301f;--warn:#e6b04f;--warn-soft:#33280f;--mute:#3a4752;
---d0:#61707c;--d1:#8f4a28;--d2:#dd7640;--d3:#ffc9ab;--dn:#3a4752;--sD:#c8431f;--sB:#b09c14;--sd:#7d3a24;--sP:#3f8fd0;--mapsea:#0b141a;--land:#1b262f;--top:#0a1015;color-scheme:dark}}
+--d0:#61707c;--d1:#8f4a28;--d2:#dd7640;--d3:#ffc9ab;--dn:#3a4752;--sD:#c8431f;--sB:#b09c14;--sd:#7d3a24;--sP:#3f8fd0;--p0:#34596a;--p1:#437d95;--p2:#5ea3bd;--p3:#92cbdf;--p4:#d9f1fa;--mapsea:#0b141a;--land:#1b262f;--top:#0a1015;color-scheme:dark}}
 *{box-sizing:border-box}
 html{scroll-padding-top:120px}
 body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 var(--font)}
@@ -104,6 +104,7 @@ input,select{width:100%;border:1px solid var(--line);background:var(--panel);bor
 .per{display:grid;grid-template-columns:auto minmax(0,260px) auto;gap:8px;justify-content:start}
 .btn:disabled{opacity:.45;cursor:default}
 .sta{display:inline-flex;align-items:baseline;gap:7px}.sta i{width:10px;height:10px;border-radius:2px;flex:none}
+.prg{display:flex;flex-direction:column;gap:3px;min-width:120px}.prg .t{height:8px;background:var(--line-2);border-radius:4px;overflow:hidden}.prg .t i{display:block;height:100%;min-width:2px;background:var(--sea);border-radius:4px}
 .lanjut{color:var(--sea);font-weight:600}
 .kosong{padding:26px 16px;text-align:center;color:var(--ink-3);background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
 ul{margin:0;padding-left:18px}li{margin:4px 0}
@@ -126,6 +127,6 @@ footer p{flex-basis:100%;font-size:12.5px}
 <p>Sekretariat Nasional Satuan Pendidikan Aman Bencana, Kementerian Pendidikan Dasar dan Menengah.</p></div></footer>
 <script src="lib/leaflet.js"></script>
 <script src="lib/topojson-client.min.js"></script>
-<script src="app.js?v=20261228-2"></script>
+<script src="app.js?v=20261228-3"></script>
 </body>
 </html>
