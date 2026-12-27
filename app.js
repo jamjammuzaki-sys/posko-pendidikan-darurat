@@ -9,7 +9,8 @@ const KBM = ['Tatap muka', 'Tatap muka terbatas', 'Kelas darurat', 'Menumpang', 
 const D = {}; const F = { kejadian: { q: '', th: '', jns: '', pv: '', kel: '' }, sekolah: { q: '', kej: '', kab: '', ker: '', hal: 0 }, peta: { kej: '' } };
 const thn = (k) => (k.tanggal || '').slice(0, 4);
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-const get = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.json(); });
+const VER = (document.currentScript && document.currentScript.src.split('?v=')[1]) || '1'; // nomor versi di index.html dinaikkan setiap pembaruan agar cache tidak menahan data lama
+const get = (u) => fetch(u + '?v=' + VER).then((r) => { if (!r.ok) throw new Error(u); return r.json(); });
 const muat = () => (D.p = D.p || Promise.all([get('data/sekolah.json'), get('geo/wilayah.topo.json')]).then(([s, w]) => {
   const K = s.kolom; D.sek = s.baris.map((r) => { const o = {}; K.forEach((k, i) => (o[k] = r[i])); o.kejadian = s.kejadian[o.kejadian]; return o; });
   D.kabG = topojson.feature(w, w.objects.kab); D.provG = topojson.feature(w, w.objects.prov); D.kab = {}; D.prov = {};
