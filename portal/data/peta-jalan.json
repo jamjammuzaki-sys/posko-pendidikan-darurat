@@ -1,0 +1,90 @@
+{
+ "judul": "Peta Jalan SPAB 2026–2029",
+ "status": "Peta Jalan SPAB 2026–2029 sedang dalam proses penetapan. Target tahunan ditampilkan setelah ditetapkan.",
+ "capaian_awal": [
+  {
+   "label": "Satuan pendidikan menerapkan SPAB",
+   "nilai": "34.000+",
+   "ket": "sampai 2025"
+  },
+  {
+   "label": "Provinsi dengan kebijakan pendukung",
+   "nilai": "15 dari 38",
+   "ket": "sampai 2025"
+  },
+  {
+   "label": "Fasilitator nasional",
+   "nilai": "1.050+",
+   "ket": "sampai 2025"
+  },
+  {
+   "label": "Pendidik mengakses pelatihan mandiri di Ruang GTK",
+   "nilai": "42.000+",
+   "ket": "sampai 2025"
+  },
+  {
+   "label": "Mitra pembangunan nasional",
+   "nilai": "47",
+   "ket": "dan ±50 mitra daerah"
+  }
+ ],
+ "evaluasi_inarisk_2024": [
+  {
+   "pilar": 1,
+   "nama": "Fasilitas pembelajaran yang lebih aman",
+   "butir": [
+    [
+     "Memiliki Persetujuan Bangunan Gedung",
+     46
+    ],
+    [
+     "Memiliki Sertifikat Laik Fungsi",
+     44
+    ]
+   ],
+   "catatan": "Hampir 40% sarana prasarana dalam kondisi rusak."
+  },
+  {
+   "pilar": 2,
+   "nama": "Manajemen bencana dan kesinambungan pendidikan",
+   "butir": [
+    [
+     "Memiliki kebijakan SPAB",
+     24
+    ],
+    [
+     "Memiliki Tim Siaga Bencana dan pernah simulasi",
+     22
+    ],
+    [
+     "Memiliki kajian risiko dan SOP kedaruratan",
+     20
+    ],
+    [
+     "Memuat SPAB dalam RKAS",
+     15
+    ]
+   ]
+  },
+  {
+   "pilar": 3,
+   "nama": "Pendidikan pengurangan risiko dan resiliensi",
+   "butir": [
+    [
+     "Mengintegrasikan PRB dalam mata pelajaran",
+     23
+    ],
+    [
+     "Memiliki ekstrakurikuler terkait SPAB",
+     19
+    ],
+    [
+     "Memproduksi materi KIE",
+     18
+    ]
+   ]
+  }
+ ],
+ "indikator": [],
+ "sumber": ""
+}

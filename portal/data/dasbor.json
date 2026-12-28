@@ -1,0 +1,42 @@
+[
+ {
+  "id": "posko",
+  "judul": "Posko Pendidikan Darurat",
+  "ringkas": "Pantauan satuan pendidikan terdampak bencana: daftar sekolah, peta, dan progres penanganan. Edisi publik, versi beta.",
+  "url": "https://jamjammuzaki-sys.github.io/posko-pendidikan-darurat/",
+  "data_per": "27–28 Desember 2026",
+  "oleh": "Seknas SPAB"
+ },
+ {
+  "id": "sumatra",
+  "judul": "Sekolah terdampak bencana Sumatera",
+  "ringkas": "Kebutuhan dan progres penanganan 5.678 satuan pendidikan di Aceh, Sumatera Utara, dan Sumatera Barat.",
+  "url": "https://jamjammuzaki-sys.github.io/Penanganan-Sekolah-terdampak-Bencana-Hidrometereologi-Sumatra/",
+  "data_per": "28 Desember 2026",
+  "oleh": "Seknas SPAB"
+ },
+ {
+  "id": "d18",
+  "judul": "Indikator D.18 dan pendidikan perubahan iklim",
+  "ringkas": "Skor kesiapsiagaan per jenjang, provinsi, dan kabupaten/kota beserta rekomendasi.",
+  "url": "https://jamjammuzaki-sys.github.io/Penanganan-Sekolah-terdampak-Bencana-Hidrometereologi-Sumatra/Analisis_D18_Pendidikan_Perubahan_Iklim.html",
+  "data_per": "Rapor Pendidikan 2026",
+  "oleh": "Seknas SPAB"
+ },
+ {
+  "id": "karhutla",
+  "judul": "Pembelajaran terdampak asap karhutla",
+  "ringkas": "Status moda belajar berdasarkan laporan BPMP dan surat edaran daerah.",
+  "url": "https://spab.kemendikdasmen.go.id/web/dashboard/Dashboard_Pemantauan_Karhutla_09Nov2026.html",
+  "data_per": "9 November 2026",
+  "oleh": "Seknas SPAB"
+ },
+ {
+  "id": "inarisk",
+  "judul": "Dasbor sekolah InaRISK",
+  "ringkas": "Hasil evaluasi mandiri SPAB melalui aplikasi InaRISK Personal.",
+  "url": "https://inarisk.bnpb.go.id/dashboard_sekolah/",
+  "data_per": "Dimutakhirkan BNPB",
+  "oleh": "BNPB"
+ }
+]

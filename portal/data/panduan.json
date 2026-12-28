@@ -1,0 +1,292 @@
+{
+ "sumber": "Diringkas dari kaidah umum Buku Saku Tanggap Tangkas Tangguh Menghadapi Bencana (BNPB) dan materi edukasi BMKG. Ikuti SOP sekolah dan arahan petugas setempat bila berbeda.",
+ "bahaya": [
+  {
+   "id": "gempa",
+   "nama": "Gempa bumi",
+   "ikon": "gempa",
+   "pra": [
+    "Tetapkan jalur evakuasi dan titik kumpul yang jauh dari bangunan, kaca, dan tiang listrik.",
+    "Ikat lemari dan rak ke dinding; pindahkan benda berat ke rak bawah.",
+    "Latih murid merunduk, berlindung, dan berpegangan; lakukan simulasi berkala, termasuk untuk murid disabilitas."
+   ],
+   "saat": [
+    "Merunduk, lindungi kepala, berlindung di bawah meja yang kuat, dan berpegangan.",
+    "Jauhi jendela, lemari, dan benda gantung. Jangan berlari keluar selama guncangan.",
+    "Setelah guncangan berhenti, keluar tertib ke titik kumpul sambil melindungi kepala.",
+    "Di pesisir, bila gempa terasa kuat atau lama, segera menuju tempat tinggi tanpa menunggu sirene."
+   ],
+   "pasca": [
+    "Hitung dan cek kondisi semua warga sekolah; beri pertolongan pertama.",
+    "Jangan masuk kembali sebelum bangunan dinyatakan aman. Waspadai gempa susulan.",
+    "Laporkan kondisi sekolah ke dinas pendidikan dan pantau informasi BMKG."
+   ]
+  },
+  {
+   "id": "tsunami",
+   "nama": "Tsunami",
+   "ikon": "ombak",
+   "pra": [
+    "Kenali apakah sekolah berada di zona rawan tsunami melalui peta BPBD atau InaRISK.",
+    "Tentukan tempat tinggi atau bangunan evakuasi beserta rutenya, lalu ukur waktu tempuhnya.",
+    "Sepakati dengan orang tua bahwa murid tidak dijemput saat evakuasi berlangsung."
+   ],
+   "saat": [
+    "Segera menuju tempat tinggi bila gempa kuat atau lama, air laut surut tiba-tiba, atau ada peringatan resmi.",
+    "Evakuasi berjalan kaki sesuai rute; tinggalkan barang.",
+    "Jangan mendekati pantai atau sungai untuk melihat ombak."
+   ],
+   "pasca": [
+    "Tetap di tempat aman sampai peringatan resmi diakhiri. Gelombang dapat datang lebih dari sekali.",
+    "Hindari genangan, puing, dan kabel listrik.",
+    "Data warga sekolah dan sampaikan ke posko atau dinas pendidikan."
+   ]
+  },
+  {
+   "id": "banjir",
+   "nama": "Banjir",
+   "ikon": "banjir",
+   "pra": [
+    "Simpan arsip, buku, dan perangkat elektronik di tempat tinggi; cadangkan data secara digital.",
+    "Bersihkan saluran air dan pantau peringatan dini cuaca BMKG saat musim hujan.",
+    "Siapkan rencana belajar alternatif bila sekolah tergenang."
+   ],
+   "saat": [
+    "Pindahkan warga sekolah ke tempat lebih tinggi sebelum air naik.",
+    "Putuskan aliran listrik hanya bila panel dapat dijangkau dengan aman dan kering.",
+    "Jangan berjalan atau berkendara menembus arus."
+   ],
+   "pasca": [
+    "Pastikan struktur, listrik, dan air bersih aman sebelum ruang dipakai kembali.",
+    "Bersihkan lumpur dengan sepatu bot dan sarung tangan; waspadai ular dan benda tajam.",
+    "Foto kerusakan sebelum dibersihkan untuk bahan laporan."
+   ]
+  },
+  {
+   "id": "longsor",
+   "nama": "Tanah longsor",
+   "ikon": "longsor",
+   "pra": [
+    "Amati tanda awal: retakan tanah, pohon atau tiang miring, pintu sulit dibuka, dan mata air baru yang keruh.",
+    "Rawat drainase dan tanaman di lereng; hindari menggali kaki lereng.",
+    "Hentikan kegiatan di dekat lereng saat hujan lebat atau berlangsung lama."
+   ],
+   "saat": [
+    "Segera menjauh dari lereng dan jalur longsoran, ke samping dan bukan searah longsor.",
+    "Jauhi lembah dan sungai karena dapat diikuti banjir bandang.",
+    "Hubungi BPBD atau 112."
+   ],
+   "pasca": [
+    "Jangan kembali ke lokasi sebelum petugas menyatakan aman; longsor susulan dapat terjadi.",
+    "Minta pemeriksaan kelaikan bangunan dan kestabilan lereng.",
+    "Laporkan kondisi dan kebutuhan ruang belajar sementara."
+   ]
+  },
+  {
+   "id": "erupsi",
+   "nama": "Erupsi gunung api",
+   "ikon": "gunung",
+   "pra": [
+    "Ketahui kawasan rawan bencana dan status gunung melalui MAGMA Indonesia.",
+    "Siapkan masker, pelindung mata, dan penutup sumber air.",
+    "Sepakati titik evakuasi dengan desa dan BPBD."
+   ],
+   "saat": [
+    "Patuhi radius bahaya dan arahan evakuasi dari petugas.",
+    "Di dalam ruangan, tutup pintu, jendela, dan ventilasi.",
+    "Bila harus keluar, pakai masker, pelindung mata, dan pakaian tertutup. Jauhi lembah sungai."
+   ],
+   "pasca": [
+    "Bersihkan abu dari atap secara hati-hati karena beban abu dapat meruntuhkan atap.",
+    "Basahi abu seperlunya sebelum disapu dan tetap pakai masker.",
+    "Kembali ke sekolah hanya setelah ada pernyataan aman."
+   ]
+  },
+  {
+   "id": "asap",
+   "nama": "Asap karhutla",
+   "ikon": "asap",
+   "pra": [
+    "Pantau indeks kualitas udara (ISPU) dan data murid dengan asma atau gangguan pernapasan.",
+    "Siapkan satu ruang dengan ventilasi yang dapat ditutup dan udara lebih bersih.",
+    "Siapkan bahan belajar daring dan luring untuk pembelajaran dari rumah."
+   ],
+   "saat": [
+    "Hentikan olahraga dan kegiatan luar ruang ketika kualitas udara memburuk.",
+    "Gunakan masker yang rapat, seperti N95 atau KN95; masker kain tidak menyaring partikel halus dengan baik.",
+    "Ikuti keputusan pemerintah daerah mengenai moda belajar."
+   ],
+   "pasca": [
+    "Bersihkan ruang kelas dan ventilasi sebelum pembelajaran tatap muka.",
+    "Pantau keluhan batuk, sesak, atau iritasi mata dan rujuk ke puskesmas.",
+    "Susun pemulihan pembelajaran bagi murid yang tertinggal."
+   ]
+  },
+  {
+   "id": "angin",
+   "nama": "Cuaca ekstrem",
+   "ikon": "angin",
+   "pra": [
+    "Periksa atap, plafon, dan rangka secara berkala, terutama sebelum musim hujan.",
+    "Pangkas dahan pohon yang rapuh di sekitar sekolah.",
+    "Tentukan ruang paling kokoh sebagai tempat berlindung."
+   ],
+   "saat": [
+    "Masuk ke bangunan kokoh; jauhi jendela, papan reklame, pohon, dan tiang listrik.",
+    "Bila atap berderak atau bocor besar, pindahkan murid dari ruang tersebut.",
+    "Saat ada petir, hentikan kegiatan di lapangan."
+   ],
+   "pasca": [
+    "Jauhi kabel putus dan bagian bangunan yang menggantung.",
+    "Tutup ruang yang rusak sampai diperiksa.",
+    "Dokumentasikan kerusakan dan laporkan."
+   ]
+  },
+  {
+   "id": "kebakaran",
+   "nama": "Kebakaran gedung",
+   "ikon": "api",
+   "pra": [
+    "Sediakan APAR yang masih berlaku dan latih guru memakainya.",
+    "Periksa instalasi listrik; jangan menumpuk stopkontak.",
+    "Pastikan pintu keluar tidak terkunci atau terhalang."
+   ],
+   "saat": [
+    "Bunyikan tanda bahaya dan evakuasi semua orang ke titik kumpul.",
+    "Gunakan APAR hanya untuk api kecil dan bila jalan keluar di belakang Anda aman.",
+    "Bila berasap, merunduk dan tutup hidung dan mulut. Hubungi 113 atau 112."
+   ],
+   "pasca": [
+    "Hitung semua warga sekolah; jangan masuk kembali.",
+    "Tunggu pernyataan aman dari petugas pemadam.",
+    "Laporkan kerusakan dan amankan dokumen yang tersisa."
+   ]
+  }
+ ],
+ "nomor": [
+  [
+   "112",
+   "Panggilan darurat (di daerah yang sudah tersedia)"
+  ],
+  [
+   "117",
+   "BNPB"
+  ],
+  [
+   "115",
+   "Basarnas"
+  ],
+  [
+   "119",
+   "Ambulans dan layanan kesehatan"
+  ],
+  [
+   "113",
+   "Pemadam kebakaran"
+  ],
+  [
+   "110",
+   "Kepolisian"
+  ]
+ ],
+ "cek": [
+  {
+   "pilar": 1,
+   "nama": "Fasilitas aman",
+   "butir": [
+    "Bangunan memiliki PBG atau sertifikat laik fungsi",
+    "Kerusakan bangunan diperiksa dan diperbaiki secara berkala",
+    "Jalur evakuasi, rambu, dan titik kumpul tersedia dan tidak terhalang",
+    "APAR dan kotak P3K tersedia dan masih berlaku",
+    "Sarana dapat diakses murid dan guru penyandang disabilitas"
+   ]
+  },
+  {
+   "pilar": 2,
+   "nama": "Manajemen bencana",
+   "butir": [
+    "Sekolah mengetahui jenis ancaman bencana di lokasinya",
+    "Tim Siaga Bencana sudah dibentuk dan memahami tugasnya",
+    "SOP kedaruratan tersedia dan disosialisasikan",
+    "Simulasi dilaksanakan sedikitnya sekali setahun",
+    "Kegiatan SPAB masuk dalam RKAS",
+    "Ada rencana agar pembelajaran tetap berjalan setelah bencana"
+   ]
+  },
+  {
+   "pilar": 3,
+   "nama": "Pendidikan risiko",
+   "butir": [
+    "Materi pengurangan risiko bencana masuk dalam pembelajaran",
+    "Ada kegiatan kokurikuler atau ekstrakurikuler terkait kesiapsiagaan",
+    "Guru pernah mengikuti pelatihan SPAB",
+    "Orang tua mengetahui prosedur penjemputan saat darurat"
+   ]
+  }
+ ],
+ "kalender": [
+  [
+   "April",
+   "Pemantauan melalui InaRISK",
+   "Evaluasi mandiri SPAB semester pertama"
+  ],
+  [
+   "26 Apr",
+   "Hari Kesiapsiagaan Bencana",
+   "Simulasi evakuasi serentak di satuan pendidikan"
+  ],
+  [
+   "Juli",
+   "MPLS dan awal tahun ajaran",
+   "Pengenalan jalur evakuasi dan titik kumpul bagi murid baru"
+  ],
+  [
+   "Oktober",
+   "Bulan Pengurangan Risiko Bencana",
+   "Peringatan nasional dan Hari PRB Internasional, 13 Oktober"
+  ],
+  [
+   "Desember",
+   "Pemantauan melalui InaRISK",
+   "Evaluasi mandiri SPAB semester kedua"
+  ]
+ ],
+ "tanya": [
+  [
+   "Dari mana sekolah memulai SPAB?",
+   "Kenali ancaman di lokasi sekolah melalui InaRISK, bentuk Tim Siaga Bencana, susun SOP kedaruratan, lalu lakukan simulasi. Gunakan Cek Kesiapan untuk menemukan bagian yang belum terpenuhi.",
+   "#cek",
+   "Buka Cek Kesiapan"
+  ],
+  [
+   "Bagaimana melaporkan sekolah yang terdampak bencana?",
+   "Laporkan melalui dinas pendidikan kabupaten/kota atau provinsi sesuai kewenangan. Madrasah dan pesantren melapor melalui Kantor Kementerian Agama. Situs ini tidak menerima laporan secara langsung.",
+   "#lapor",
+   "Lihat langkah melapor"
+  ],
+  [
+   "Apakah SPAB wajib bagi semua sekolah?",
+   "Permendikbud Nomor 33 Tahun 2019 mengatur penyelenggaraan Program SPAB pada satuan pendidikan, dengan peran pemerintah pusat, pemerintah daerah, dan masyarakat pada tiga fase bencana.",
+   "#tentang",
+   "Pelajari SPAB"
+  ],
+  [
+   "Apa beda Seknas dan Sekber SPAB?",
+   "Seknas SPAB adalah sekretariat di tingkat nasional. Sekber SPAB adalah sekretariat bersama di provinsi atau kabupaten/kota yang dibentuk pemerintah daerah.",
+   "#wilayah",
+   "Cari Sekber daerah"
+  ],
+  [
+   "Di mana mengikuti pelatihan SPAB?",
+   "Pendidik dan tenaga kependidikan dapat mengikuti pelatihan mandiri SPAB di Ruang GTK. Modul tiga pilar juga tersedia di Pustaka.",
+   "#pustaka",
+   "Buka Pustaka"
+  ],
+  [
+   "Daerah kami punya regulasi SPAB. Bagaimana agar tercantum?",
+   "Kirimkan salinan peraturan atau keputusan pembentukan Sekber ke spab@kemendikdasmen.go.id.",
+   "#layanan",
+   "Lihat kontak"
+  ]
+ ]
+}

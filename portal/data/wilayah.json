@@ -1,0 +1,1213 @@
+{
+ "NUSATENGGARA BARAT": {
+  "kode": "NUSATENGGARA BARAT",
+  "nama": "Nusa Tenggara Barat",
+  "d18": 61.1,
+  "d18_rinci": {
+   "Nusa Tenggara Barat": {
+    "skor": 61.1,
+    "sub": {
+     "D18_1": 59.68,
+     "D18_2": 58.06,
+     "D18_3": 70.37,
+     "D18_4": 59.48,
+     "D18_5": 60.77,
+     "D18_6": 61.44
+    },
+    "jenjang": {
+     "SD": 62.4,
+     "SMP": 60.88,
+     "SMA": 62.76,
+     "SMK": 58.35
+    }
+   }
+  },
+  "regulasi": [
+   "d021"
+  ],
+  "berita": [],
+  "kejadian": [],
+  "n_kejadian": 10
+ },
+ "GORONTALO": {
+  "kode": "GORONTALO",
+  "nama": "Gorontalo",
+  "d18": 61.92,
+  "d18_rinci": {
+   "Gorontalo": {
+    "skor": 61.92,
+    "sub": {
+     "D18_1": 60.32,
+     "D18_2": 57.7,
+     "D18_3": 70.19,
+     "D18_4": 61.49,
+     "D18_5": 63.17,
+     "D18_6": 60.65
+    },
+    "jenjang": {
+     "SD": 61.01,
+     "SMP": 60.96,
+     "SMA": 64.67,
+     "SMK": 61.03
+    }
+   }
+  },
+  "regulasi": [],
+  "berita": [],
+  "kejadian": [],
+  "n_kejadian": 2
+ },
+ "SULAWESI TENGGARA": {
+  "kode": "SULAWESI TENGGARA",
+  "nama": "Sulawesi Tenggara",
+  "d18": 61.16,
+  "d18_rinci": {
+   "Sulawesi Tenggara": {
+    "skor": 61.16,
+    "sub": {
+     "D18_1": 59.93,
+     "D18_2": 56.71,
+     "D18_3": 67.16,
+     "D18_4": 61.02,
+     "D18_5": 61.08,
+     "D18_6": 62.43
+    },
+    "jenjang": {
+     "SD": 61.03,
+     "SMP": 60.67,
+     "SMA": 63.27,
+     "SMK": 59.66
+    }
+   }
+  },
+  "regulasi": [],
+  "berita": [],
+  "kejadian": [
+   "karhutla-2026"
+  ],
+  "n_kejadian": 4
+ },
+ "DAERAH ISTIMEWA YOGYAKARTA": {
+  "kode": "DAERAH ISTIMEWA YOGYAKARTA",
+  "nama": "DI Yogyakarta",
+  "d18": 69.74,
+  "d18_rinci": {
+   "DI Yogyakarta": {
+    "skor": 69.74,
+    "sub": {
+     "D18_1": 65.41,
+     "D18_2": 70.57,
+     "D18_3": 88.54,
+     "D18_4": 67.12,
+     "D18_5": 68.87,
+     "D18_6": 64.91
+    },
+    "jenjang": {
+     "SD": 70.4,
+     "SMP": 69.78,
+     "SMA": 72.2,
+     "SMK": 66.58
+    }
+   }
+  },
+  "regulasi": [
+   "d039"
+  ],
+  "berita": [],
+  "kejadian": [],
+  "n_kejadian": 4
+ },
+ "JAWA TENGAH": {
+  "kode": "JAWA TENGAH",
+  "nama": "Jawa Tengah",
+  "d18": 66.85,
+  "d18_rinci": {
+   "Jawa Tengah": {
+    "skor": 66.85,
+    "sub": {
+     "D18_1": 63.97,
+     "D18_2": 63.09,
+     "D18_3": 80.69,
+     "D18_4": 65.75,
+     "D18_5": 66.71,
+     "D18_6": 64.89
+    },
+    "jenjang": {
+     "SD": 67.38,
+     "SMP": 67.6,
+     "SMA": 68.83,
+     "SMK": 63.58
+    }
+   }
+  },
+  "regulasi": [
+   "d002",
+   "d027"
+  ],
+  "berita": [],
+  "kejadian": [],
+  "n_kejadian": 35
+ },
+ "BANTEN": {
+  "kode": "BANTEN",
+  "nama": "Banten",
+  "d18": 63.41,
+  "d18_rinci": {
+   "Banten": {
+    "skor": 63.41,
+    "sub": {
+     "D18_1": 61.69,
+     "D18_2": 59.09,
+     "D18_3": 74.02,
+     "D18_4": 62.58,
+     "D18_5": 63.41,
+     "D18_6": 62.37
+    },
+    "jenjang": {
+     "SD": 62.67,
+     "SMP": 63.42,
+     "SMA": 66.76,
+     "SMK": 60.77
+    }
+   }
+  },
+  "regulasi": [
+   "d016"
+  ],
+  "berita": [],
+  "kejadian": [
+   "erupsi-gak-2026"
+  ],
+  "n_kejadian": 11
+ },
+ "JAWA TIMUR": {
+  "kode": "JAWA TIMUR",
+  "nama": "Jawa Timur",
+  "d18": 64.72,
+  "d18_rinci": {
+   "Jawa Timur": {
+    "skor": 64.72,
+    "sub": {
+     "D18_1": 62.16,
+     "D18_2": 60.71,
+     "D18_3": 76.02,
+     "D18_4": 63.62,
+     "D18_5": 65.2,
+     "D18_6": 64.73
+    },
+    "jenjang": {
+     "SD": 65.91,
+     "SMP": 64.54,
+     "SMA": 66.54,
+     "SMK": 61.89
+    }
+   }
+  },
+  "regulasi": [],
+  "berita": [
+   "b006"
+  ],
+  "kejadian": [],
+  "n_kejadian": 31
+ },
+ "MALUKU UTARA": {
+  "kode": "MALUKU UTARA",
+  "nama": "Maluku Utara",
+  "d18": 54.84,
+  "d18_rinci": {
+   "Maluku Utara": {
+    "skor": 54.84,
+    "sub": {
+     "D18_1": 56.06,
+     "D18_2": 51.71,
+     "D18_3": 52.59,
+     "D18_4": 55.29,
+     "D18_5": 54.23,
+     "D18_6": 57.65
+    },
+    "jenjang": {
+     "SD": 54.73,
+     "SMP": 54.82,
+     "SMA": 56.3,
+     "SMK": 53.49
+    }
+   }
+  },
+  "regulasi": [],
+  "berita": [],
+  "kejadian": [
+   "karhutla-2026"
+  ],
+  "n_kejadian": 3
+ },
+ "MALUKU": {
+  "kode": "MALUKU",
+  "nama": "Maluku",
+  "d18": 57.62,
+  "d18_rinci": {
+   "Maluku": {
+    "skor": 57.62,
+    "sub": {
+     "D18_1": 57.78,
+     "D18_2": 54.44,
+     "D18_3": 60.05,
+     "D18_4": 57.81,
+     "D18_5": 56.5,
+     "D18_6": 58.94
+    },
+    "jenjang": {
+     "SD": 57.82,
+     "SMP": 57.59,
+     "SMA": 58.86,
+     "SMK": 56.22
+    }
+   }
+  },
+  "regulasi": [],
+  "berita": [],
+  "kejadian": [
+   "karhutla-2026"
+  ],
+  "n_kejadian": 4
+ },
+ "SULAWESI SELATAN": {
+  "kode": "SULAWESI SELATAN",
+  "nama": "Sulawesi Selatan",
+  "d18": 63.0,
+  "d18_rinci": {
+   "Sulawesi Selatan": {
+    "skor": 63.0,
+    "sub": {
+     "D18_1": 60.98,
+     "D18_2": 58.87,
+     "D18_3": 71.95,
+     "D18_4": 61.91,
+     "D18_5": 63.67,
+     "D18_6": 63.97
+    },
+    "jenjang": {
+     "SD": 64.24,
+     "SMP": 62.71,
+     "SMA": 64.03,
+     "SMK": 61.03
+    }
+   }
+  },
+  "regulasi": [
+   "d012",
+   "d020"
+  ],
+  "berita": [],
+  "kejadian": [
+   "karhutla-2026"
+  ],
+  "n_kejadian": 8
+ },
+ "DKI JAKARTA": {
+  "kode": "DKI JAKARTA",
+  "nama": "DKI Jakarta",
+  "d18": 68.84,
+  "d18_rinci": {
+   "DKI Jakarta": {
+    "skor": 68.84,
+    "sub": {
+     "D18_1": 64.4,
+     "D18_2": 66.52,
+     "D18_3": 85.8,
+     "D18_4": 67.55,
+     "D18_5": 68.8,
+     "D18_6": 65.71
+    },
+    "jenjang": {
+     "SD": 70.39,
+     "SMP": 68.79,
+     "SMA": 70.93,
+     "SMK": 65.24
+    }
+   }
+  },
+  "regulasi": [
+   "d024",
+   "d068"
+  ],
+  "berita": [
+   "b005",
+   "b014"
+  ],
+  "kejadian": [
+   "erupsi-gak-2026"
+  ],
+  "n_kejadian": 6
+ },
+ "JAWA BARAT": {
+  "kode": "JAWA BARAT",
+  "nama": "Jawa Barat",
+  "d18": 64.92,
+  "d18_rinci": {
+   "Jawa Barat": {
+    "skor": 64.92,
+    "sub": {
+     "D18_1": 62.88,
+     "D18_2": 61.24,
+     "D18_3": 76.05,
+     "D18_4": 64.0,
+     "D18_5": 64.87,
+     "D18_6": 63.59
+    },
+    "jenjang": {
+     "SD": 65.36,
+     "SMP": 64.66,
+     "SMA": 67.6,
+     "SMK": 62.08
+    }
+   }
+  },
+  "regulasi": [
+   "d018"
+  ],
+  "berita": [],
+  "kejadian": [
+   "erupsi-gak-2026"
+  ],
+  "n_kejadian": 33
+ },
+ "PAPUA": {
+  "kode": "PAPUA",
+  "nama": "Papua",
+  "d18": 54.75,
+  "d18_rinci": {
+   "Papua": {
+    "skor": 56.34,
+    "sub": {
+     "D18_1": 58.75,
+     "D18_2": 51.66,
+     "D18_3": 56.48,
+     "D18_4": 56.76,
+     "D18_5": 55.09,
+     "D18_6": 56.9
+    },
+    "jenjang": {
+     "SD": 55.53,
+     "SMP": 55.78,
+     "SMA": 58.23,
+     "SMK": 55.83
+    }
+   },
+   "Papua Tengah": {
+    "skor": 55.29,
+    "sub": {
+     "D18_1": 58.03,
+     "D18_2": 50.74,
+     "D18_3": 57.02,
+     "D18_4": 55.05,
+     "D18_5": 53.46,
+     "D18_6": 54.64
+    },
+    "jenjang": {
+     "SD": 55.19,
+     "SMP": 55.73,
+     "SMA": 57.52,
+     "SMK": 52.71
+    }
+   },
+   "Papua Pegunungan": {
+    "skor": 52.59,
+    "sub": {
+     "D18_1": 56.88,
+     "D18_2": 47.59,
+     "D18_3": 49.35,
+     "D18_4": 53.35,
+     "D18_5": 49.45,
+     "D18_6": 53.61
+    },
+    "jenjang": {
+     "SD": 54.44,
+     "SMP": 52.83,
+     "SMA": 52.48,
+     "SMK": 50.62
+    }
+   },
+   "Papua Selatan": {
+    "skor": 54.76,
+    "sub": {
+     "D18_1": 58.02,
+     "D18_2": 47.88,
+     "D18_3": 53.3,
+     "D18_4": 56.84,
+     "D18_5": 52.61,
+     "D18_6": 54.58
+    },
+    "jenjang": {
+     "SD": 54.18,
+     "SMP": 54.42,
+     "SMA": 56.49,
+     "SMK": 53.95
+    }
+   }
+  },
+  "regulasi": [],
+  "berita": [],
+  "kejadian": [
+   "karhutla-2026"
+  ],
+  "n_kejadian": 2
+ },
+ "NUSA TENGGARA TIMUR": {
+  "kode": "NUSA TENGGARA TIMUR",
+  "nama": "Nusa Tenggara Timur",
+  "d18": 58.82,
+  "d18_rinci": {
+   "Nusa Tenggara Timur": {
+    "skor": 58.82,
+    "sub": {
+     "D18_1": 58.56,
+     "D18_2": 55.24,
+     "D18_3": 59.88,
+     "D18_4": 59.65,
+     "D18_5": 58.77,
+     "D18_6": 60.4
+    },
+    "jenjang": {
+     "SD": 59.4,
+     "SMP": 58.83,
+     "SMA": 60.82,
+     "SMK": 56.23
+    }
+   }
+  },
+  "regulasi": [
+   "d013",
+   "d015",
+   "d026",
+   "d028"
+  ],
+  "berita": [],
+  "kejadian": [
+   "gempa-flores-2026"
+  ],
+  "n_kejadian": 7
+ },
+ "BALI": {
+  "kode": "BALI",
+  "nama": "Bali",
+  "d18": 67.53,
+  "d18_rinci": {
+   "Bali": {
+    "skor": 67.53,
+    "sub": {
+     "D18_1": 63.96,
+     "D18_2": 65.98,
+     "D18_3": 86.68,
+     "D18_4": 64.75,
+     "D18_5": 66.47,
+     "D18_6": 63.72
+    },
+    "jenjang": {
+     "SD": 66.97,
+     "SMP": 67.55,
+     "SMA": 70.55,
+     "SMK": 65.05
+    }
+   }
+  },
+  "regulasi": [],
+  "berita": [],
+  "kejadian": [],
+  "n_kejadian": 6
+ },
+ "RIAU": {
+  "kode": "RIAU",
+  "nama": "Riau",
+  "d18": 62.81,
+  "d18_rinci": {
+   "Riau": {
+    "skor": 62.81,
+    "sub": {
+     "D18_1": 61.48,
+     "D18_2": 56.39,
+     "D18_3": 70.59,
+     "D18_4": 62.63,
+     "D18_5": 63.17,
+     "D18_6": 64.22
+    },
+    "jenjang": {
+     "SD": 61.52,
+     "SMP": 63.34,
+     "SMA": 65.58,
+     "SMK": 60.82
+    }
+   }
+  },
+  "regulasi": [],
+  "berita": [],
+  "kejadian": [
+   "karhutla-2026"
+  ],
+  "n_kejadian": 10
+ },
+ "KEPULAUAN RIAU": {
+  "kode": "KEPULAUAN RIAU",
+  "nama": "Kepulauan Riau",
+  "d18": 62.3,
+  "d18_rinci": {
+   "Kepulauan Riau": {
+    "skor": 62.3,
+    "sub": {
+     "D18_1": 62.59,
+     "D18_2": 55.42,
+     "D18_3": 70.62,
+     "D18_4": 62.79,
+     "D18_5": 60.55,
+     "D18_6": 60.96
+    },
+    "jenjang": {
+     "SD": 61.96,
+     "SMP": 63.02,
+     "SMA": 63.34,
+     "SMK": 60.9
+    }
+   }
+  },
+  "regulasi": [],
+  "berita": [],
+  "kejadian": [
+   "karhutla-2026"
+  ],
+  "n_kejadian": 3
+ },
+ "SULAWESI BARAT": {
+  "kode": "SULAWESI BARAT",
+  "nama": "Sulawesi Barat",
+  "d18": 59.48,
+  "d18_rinci": {
+   "Sulawesi Barat": {
+    "skor": 59.48,
+    "sub": {
+     "D18_1": 60.32,
+     "D18_2": 56.17,
+     "D18_3": 64.57,
+     "D18_4": 58.74,
+     "D18_5": 58.65,
+     "D18_6": 58.51
+    },
+    "jenjang": {
+     "SD": 60.39,
+     "SMP": 59.13,
+     "SMA": 60.16,
+     "SMK": 58.26
+    }
+   }
+  },
+  "regulasi": [],
+  "berita": [],
+  "kejadian": [],
+  "n_kejadian": 9
+ },
+ "SULAWESI TENGAH": {
+  "kode": "SULAWESI TENGAH",
+  "nama": "Sulawesi Tengah",
+  "d18": 60.25,
+  "d18_rinci": {
+   "Sulawesi Tengah": {
+    "skor": 60.25,
+    "sub": {
+     "D18_1": 60.52,
+     "D18_2": 56.06,
+     "D18_3": 65.84,
+     "D18_4": 60.15,
+     "D18_5": 59.43,
+     "D18_6": 59.34
+    },
+    "jenjang": {
+     "SD": 60.62,
+     "SMP": 60.05,
+     "SMA": 62.46,
+     "SMK": 57.89
+    }
+   }
+  },
+  "regulasi": [
+   "d010"
+  ],
+  "berita": [
+   "b010",
+   "b011",
+   "b021"
+  ],
+  "kejadian": [
+   "karhutla-2026"
+  ],
+  "n_kejadian": 7
+ },
+ "SULAWESI UTARA": {
+  "kode": "SULAWESI UTARA",
+  "nama": "Sulawesi Utara",
+  "d18": 59.92,
+  "d18_rinci": {
+   "Sulawesi Utara": {
+    "skor": 59.92,
+    "sub": {
+     "D18_1": 60.19,
+     "D18_2": 55.19,
+     "D18_3": 65.94,
+     "D18_4": 59.41,
+     "D18_5": 59.67,
+     "D18_6": 59.42
+    },
+    "jenjang": {
+     "SD": 59.48,
+     "SMP": 60.27,
+     "SMA": 61.78,
+     "SMK": 58.16
+    }
+   }
+  },
+  "regulasi": [],
+  "berita": [
+   "b012"
+  ],
+  "kejadian": [],
+  "n_kejadian": 10
+ },
+ "PAPUA BARAT": {
+  "kode": "PAPUA BARAT",
+  "nama": "Papua Barat",
+  "d18": 55.19,
+  "d18_rinci": {
+   "Papua Barat": {
+    "skor": 54.49,
+    "sub": {
+     "D18_1": 58.49,
+     "D18_2": 49.44,
+     "D18_3": 51.79,
+     "D18_4": 55.33,
+     "D18_5": 51.2,
+     "D18_6": 55.82
+    },
+    "jenjang": {
+     "SD": 54.19,
+     "SMP": 54.75,
+     "SMA": 56.14,
+     "SMK": 52.87
+    }
+   },
+   "Papua Barat Daya": {
+    "skor": 55.89,
+    "sub": {
+     "D18_1": 58.29,
+     "D18_2": 51.71,
+     "D18_3": 55.21,
+     "D18_4": 55.98,
+     "D18_5": 53.76,
+     "D18_6": 57.76
+    },
+    "jenjang": {
+     "SD": 55.1,
+     "SMP": 55.39,
+     "SMA": 57.62,
+     "SMK": 55.44
+    }
+   }
+  },
+  "regulasi": [],
+  "berita": [],
+  "kejadian": [
+   "karhutla-2026"
+  ],
+  "n_kejadian": 1
+ },
+ "SUMATERA UTARA": {
+  "kode": "SUMATERA UTARA",
+  "nama": "Sumatera Utara",
+  "d18": 61.05,
+  "d18_rinci": {
+   "Sumatera Utara": {
+    "skor": 61.05,
+    "sub": {
+     "D18_1": 60.04,
+     "D18_2": 56.53,
+     "D18_3": 66.88,
+     "D18_4": 60.68,
+     "D18_5": 61.1,
+     "D18_6": 62.62
+    },
+    "jenjang": {
+     "SD": 61.36,
+     "SMP": 61.52,
+     "SMA": 62.63,
+     "SMK": 58.68
+    }
+   }
+  },
+  "regulasi": [],
+  "berita": [
+   "b000",
+   "b001"
+  ],
+  "kejadian": [
+   "hidrometeorologi-sumatra",
+   "karhutla-2026"
+  ],
+  "n_kejadian": 12,
+  "sumatra": {
+   "sekolah": 1202,
+   "selesai": 470,
+   "berat": 98,
+   "kab": [
+    [
+     "Kab. Langkat",
+     388
+    ],
+    [
+     "Kab. Tapanuli Tengah",
+     382
+    ],
+    [
+     "Kota Medan",
+     151
+    ],
+    [
+     "Kab. Tapanuli Utara",
+     66
+    ],
+    [
+     "Kab. Tapanuli Selatan",
+     60
+    ]
+   ]
+  }
+ },
+ "BANGKA BELITUNG": {
+  "kode": "BANGKA BELITUNG",
+  "nama": "Kepulauan Bangka Belitung",
+  "d18": 63.01,
+  "d18_rinci": {
+   "Kepulauan Bangka Belitung": {
+    "skor": 63.01,
+    "sub": {
+     "D18_1": 62.41,
+     "D18_2": 56.12,
+     "D18_3": 73.97,
+     "D18_4": 62.49,
+     "D18_5": 61.95,
+     "D18_6": 62.26
+    },
+    "jenjang": {
+     "SD": 64.13,
+     "SMP": 62.85,
+     "SMA": 64.71,
+     "SMK": 60.36
+    }
+   }
+  },
+  "regulasi": [
+   "d009",
+   "d011"
+  ],
+  "berita": [],
+  "kejadian": [],
+  "n_kejadian": 2
+ },
+ "SUMATERA BARAT": {
+  "kode": "SUMATERA BARAT",
+  "nama": "Sumatera Barat",
+  "d18": 64.23,
+  "d18_rinci": {
+   "Sumatera Barat": {
+    "skor": 64.23,
+    "sub": {
+     "D18_1": 62.19,
+     "D18_2": 60.52,
+     "D18_3": 76.15,
+     "D18_4": 62.6,
+     "D18_5": 63.89,
+     "D18_6": 63.73
+    },
+    "jenjang": {
+     "SD": 62.59,
+     "SMP": 62.78,
+     "SMA": 67.8,
+     "SMK": 63.77
+    }
+   }
+  },
+  "regulasi": [],
+  "berita": [
+   "b003",
+   "b020"
+  ],
+  "kejadian": [
+   "hidrometeorologi-sumatra",
+   "karhutla-2026"
+  ],
+  "n_kejadian": 26,
+  "sumatra": {
+   "sekolah": 730,
+   "selesai": 308,
+   "berat": 39,
+   "kab": [
+    [
+     "Kab. Pesisir Selatan",
+     110
+    ],
+    [
+     "Kab. Agam",
+     108
+    ],
+    [
+     "Kab. Padang Pariaman",
+     83
+    ],
+    [
+     "Kota Solok",
+     80
+    ],
+    [
+     "Kota Pariaman",
+     60
+    ]
+   ]
+  }
+ },
+ "SUMATERA SELATAN": {
+  "kode": "SUMATERA SELATAN",
+  "nama": "Sumatera Selatan",
+  "d18": 63.55,
+  "d18_rinci": {
+   "Sumatera Selatan": {
+    "skor": 63.55,
+    "sub": {
+     "D18_1": 60.57,
+     "D18_2": 58.98,
+     "D18_3": 74.49,
+     "D18_4": 62.5,
+     "D18_5": 64.14,
+     "D18_6": 64.76
+    },
+    "jenjang": {
+     "SD": 63.01,
+     "SMP": 63.21,
+     "SMA": 65.29,
+     "SMK": 62.67
+    }
+   }
+  },
+  "regulasi": [],
+  "berita": [],
+  "kejadian": [
+   "karhutla-2026"
+  ],
+  "n_kejadian": 8
+ },
+ "JAMBI": {
+  "kode": "JAMBI",
+  "nama": "Jambi",
+  "d18": 61.45,
+  "d18_rinci": {
+   "Jambi": {
+    "skor": 61.45,
+    "sub": {
+     "D18_1": 60.82,
+     "D18_2": 54.92,
+     "D18_3": 68.32,
+     "D18_4": 61.95,
+     "D18_5": 60.87,
+     "D18_6": 61.95
+    },
+    "jenjang": {
+     "SD": 61.77,
+     "SMP": 61.01,
+     "SMA": 63.2,
+     "SMK": 59.8
+    }
+   }
+  },
+  "regulasi": [],
+  "berita": [],
+  "kejadian": [
+   "karhutla-2026"
+  ],
+  "n_kejadian": 4
+ },
+ "LAMPUNG": {
+  "kode": "LAMPUNG",
+  "nama": "Lampung",
+  "d18": 62.15,
+  "d18_rinci": {
+   "Lampung": {
+    "skor": 62.15,
+    "sub": {
+     "D18_1": 60.83,
+     "D18_2": 57.47,
+     "D18_3": 72.02,
+     "D18_4": 60.92,
+     "D18_5": 62.18,
+     "D18_6": 62.12
+    },
+    "jenjang": {
+     "SD": 62.1,
+     "SMP": 62.21,
+     "SMA": 63.85,
+     "SMK": 60.45
+    }
+   }
+  },
+  "regulasi": [],
+  "berita": [],
+  "kejadian": [
+   "erupsi-gak-2026"
+  ],
+  "n_kejadian": 7
+ },
+ "BENGKULU": {
+  "kode": "BENGKULU",
+  "nama": "Bengkulu",
+  "d18": 61.77,
+  "d18_rinci": {
+   "Bengkulu": {
+    "skor": 61.77,
+    "sub": {
+     "D18_1": 60.44,
+     "D18_2": 57.73,
+     "D18_3": 71.95,
+     "D18_4": 60.46,
+     "D18_5": 61.08,
+     "D18_6": 61.58
+    },
+    "jenjang": {
+     "SD": 61.66,
+     "SMP": 61.5,
+     "SMA": 63.84,
+     "SMK": 60.08
+    }
+   }
+  },
+  "regulasi": [
+   "d014"
+  ],
+  "berita": [],
+  "kejadian": [
+   "karhutla-2026"
+  ],
+  "n_kejadian": 14
+ },
+ "DI. ACEH": {
+  "kode": "DI. ACEH",
+  "nama": "Aceh",
+  "d18": 65.25,
+  "d18_rinci": {
+   "Aceh": {
+    "skor": 65.25,
+    "sub": {
+     "D18_1": 60.87,
+     "D18_2": 62.85,
+     "D18_3": 75.62,
+     "D18_4": 63.62,
+     "D18_5": 66.64,
+     "D18_6": 68.01
+    },
+    "jenjang": {
+     "SD": 63.66,
+     "SMP": 62.3,
+     "SMA": 70.13,
+     "SMK": 64.92
+    }
+   }
+  },
+  "regulasi": [
+   "d025"
+  ],
+  "berita": [
+   "b002",
+   "b004",
+   "b007",
+   "b008",
+   "b009",
+   "b022"
+  ],
+  "kejadian": [
+   "hidrometeorologi-sumatra",
+   "karhutla-2026"
+  ],
+  "n_kejadian": 8,
+  "sumatra": {
+   "sekolah": 3746,
+   "selesai": 1475,
+   "berat": 385,
+   "kab": [
+    [
+     "Kab. Aceh Utara",
+     842
+    ],
+    [
+     "Kab. Aceh Timur",
+     609
+    ],
+    [
+     "Kab. Aceh Tamiang",
+     457
+    ],
+    [
+     "Kab. Bireuen",
+     340
+    ],
+    [
+     "Kota Langsa",
+     266
+    ]
+   ]
+  }
+ },
+ "KALIMANTAN BARAT": {
+  "kode": "KALIMANTAN BARAT",
+  "nama": "Kalimantan Barat",
+  "d18": 60.27,
+  "d18_rinci": {
+   "Kalimantan Barat": {
+    "skor": 60.27,
+    "sub": {
+     "D18_1": 60.71,
+     "D18_2": 52.89,
+     "D18_3": 64.97,
+     "D18_4": 61.77,
+     "D18_5": 59.25,
+     "D18_6": 60.23
+    },
+    "jenjang": {
+     "SD": 58.93,
+     "SMP": 59.8,
+     "SMA": 62.12,
+     "SMK": 60.23
+    }
+   }
+  },
+  "regulasi": [],
+  "berita": [],
+  "kejadian": [
+   "karhutla-2026"
+  ],
+  "n_kejadian": 9
+ },
+ "KALIMANTAN TENGAH": {
+  "kode": "KALIMANTAN TENGAH",
+  "nama": "Kalimantan Tengah",
+  "d18": 61.55,
+  "d18_rinci": {
+   "Kalimantan Tengah": {
+    "skor": 61.55,
+    "sub": {
+     "D18_1": 61.59,
+     "D18_2": 55.31,
+     "D18_3": 65.42,
+     "D18_4": 62.89,
+     "D18_5": 61.54,
+     "D18_6": 61.19
+    },
+    "jenjang": {
+     "SD": 59.24,
+     "SMP": 60.33,
+     "SMA": 65.24,
+     "SMK": 61.38
+    }
+   }
+  },
+  "regulasi": [],
+  "berita": [],
+  "kejadian": [
+   "karhutla-2026"
+  ],
+  "n_kejadian": 4
+ },
+ "KALIMANTAN SELATAN": {
+  "kode": "KALIMANTAN SELATAN",
+  "nama": "Kalimantan Selatan",
+  "d18": 63.27,
+  "d18_rinci": {
+   "Kalimantan Selatan": {
+    "skor": 63.27,
+    "sub": {
+     "D18_1": 62.71,
+     "D18_2": 56.27,
+     "D18_3": 72.36,
+     "D18_4": 64.17,
+     "D18_5": 62.61,
+     "D18_6": 61.18
+    },
+    "jenjang": {
+     "SD": 61.79,
+     "SMP": 63.04,
+     "SMA": 65.3,
+     "SMK": 62.95
+    }
+   }
+  },
+  "regulasi": [],
+  "berita": [],
+  "kejadian": [
+   "karhutla-2026"
+  ],
+  "n_kejadian": 3
+ },
+ "KALIMANTAN TIMUR": {
+  "kode": "KALIMANTAN TIMUR",
+  "nama": "Kalimantan Timur",
+  "d18": 61.83,
+  "d18_rinci": {
+   "Kalimantan Timur": {
+    "skor": 61.83,
+    "sub": {
+     "D18_1": 62.19,
+     "D18_2": 55.95,
+     "D18_3": 70.85,
+     "D18_4": 61.83,
+     "D18_5": 60.2,
+     "D18_6": 59.53
+    },
+    "jenjang": {
+     "SD": 60.9,
+     "SMP": 61.95,
+     "SMA": 64.45,
+     "SMK": 60.0
+    }
+   }
+  },
+  "regulasi": [],
+  "berita": [],
+  "kejadian": [
+   "karhutla-2026"
+  ],
+  "n_kejadian": 11
+ },
+ "KALIMANTAN UTARA": {
+  "kode": "KALIMANTAN UTARA",
+  "nama": "Kalimantan Utara",
+  "d18": 59.84,
+  "d18_rinci": {
+   "Kalimantan Utara": {
+    "skor": 59.84,
+    "sub": {
+     "D18_1": 60.99,
+     "D18_2": 54.16,
+     "D18_3": 64.5,
+     "D18_4": 60.51,
+     "D18_5": 57.87,
+     "D18_6": 59.2
+    },
+    "jenjang": {
+     "SD": 58.45,
+     "SMP": 58.78,
+     "SMA": 61.47,
+     "SMK": 60.64
+    }
+   }
+  },
+  "regulasi": [
+   "d004"
+  ],
+  "berita": [],
+  "kejadian": [
+   "karhutla-2026"
+  ],
+  "n_kejadian": 3
+ }
+}

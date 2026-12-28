@@ -1,0 +1,15 @@
+[
+ {"nama": "InaRISK Personal", "oleh": "BNPB", "guna": "Evaluasi mandiri SPAB oleh satuan pendidikan dan informasi risiko lokasi sekolah.", "url": "https://inarisk.bnpb.go.id/", "untuk": ["sekolah", "daerah"]},
+ {"nama": "Rapor Pendidikan", "oleh": "Kemendikdasmen", "guna": "Capaian indikator D.18 Kesiapsiagaan Bencana dan Perubahan Iklim per satuan pendidikan dan daerah.", "url": "https://raporpendidikan.kemendikdasmen.go.id/", "untuk": ["sekolah", "daerah"]},
+ {"nama": "Dapodik", "oleh": "Kemendikdasmen", "guna": "Data pokok satuan pendidikan yang menjadi dasar pendataan sekolah terdampak.", "url": "https://dapo.kemendikdasmen.go.id/", "untuk": ["sekolah", "daerah"]},
+ {"nama": "Ruang GTK", "oleh": "Kemendikdasmen", "guna": "Pelatihan mandiri SPAB bagi pendidik dan tenaga kependidikan.", "url": "https://guru.kemendikdasmen.go.id/", "untuk": ["sekolah"]},
+ {"nama": "Info gempa dan peringatan dini cuaca", "oleh": "BMKG", "guna": "Informasi gempa terkini, peringatan dini cuaca, dan kualitas udara.", "url": "https://www.bmkg.go.id/", "untuk": ["sekolah", "daerah", "mitra"]},
+ {"nama": "MAGMA Indonesia", "oleh": "Badan Geologi", "guna": "Status aktivitas gunung api dan gerakan tanah.", "url": "https://magma.esdm.go.id/", "untuk": ["sekolah", "daerah"]},
+ {"nama": "Geoportal Data Bencana Indonesia", "oleh": "BNPB", "guna": "Data kejadian dan dampak bencana nasional.", "url": "https://gis.bnpb.go.id/", "untuk": ["daerah", "mitra"]},
+ {"nama": "BNPB", "oleh": "BNPB", "guna": "Situs resmi Badan Nasional Penanggulangan Bencana.", "url": "https://bnpb.go.id/", "untuk": ["mitra"]},
+ {"nama": "Kementerian Agama", "oleh": "Kemenag", "guna": "Program madrasah aman bencana.", "url": "https://kemenag.go.id/", "untuk": ["mitra"]},
+ {"nama": "Kementerian Dalam Negeri", "oleh": "Kemendagri", "guna": "Integrasi SPAB dalam perencanaan dan penganggaran daerah.", "url": "https://www.kemendagri.go.id/", "untuk": ["mitra", "daerah"]},
+ {"nama": "Kementerian Sosial", "oleh": "Kemensos", "guna": "Sekolah Rakyat aman bencana dan dukungan sosial korban.", "url": "https://kemensos.go.id/", "untuk": ["mitra"]},
+ {"nama": "Kementerian Pendidikan Tinggi, Sains, dan Teknologi", "oleh": "Kemendiktisaintek", "guna": "Peran perguruan tinggi dalam SPAB.", "url": "https://kemdiktisaintek.go.id/", "untuk": ["mitra"]},
+ {"nama": "Unit Layanan Terpadu Kemendikdasmen", "oleh": "Kemendikdasmen", "guna": "Pertanyaan dan pengaduan layanan kementerian.", "url": "https://ult.kemendikdasmen.go.id/", "untuk": ["sekolah", "daerah", "mitra"]}
+]

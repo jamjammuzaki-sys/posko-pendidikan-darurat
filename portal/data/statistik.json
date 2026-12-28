@@ -1,0 +1,73 @@
+{
+ "tahunan": [
+  [
+   "2022",
+   997
+  ],
+  [
+   "2023",
+   796
+  ],
+  [
+   "2024",
+   2323
+  ],
+  [
+   "2025",
+   7141
+  ]
+ ],
+ "tahunan_ket": "Penjumlahan catatan kejadian Seknas SPAB menurut tahun mulai kejadian. Angka 2025 mencakup 5.678 satuan pendidikan terdampak banjir dan longsor Sumatera, termasuk 760 tambahan akibat banjir susulan. Tahun 2026 belum ditutup.",
+ "jenis": [
+  [
+   "Banjir",
+   102
+  ],
+  [
+   "Cuaca ekstrem",
+   44
+  ],
+  [
+   "Gempa bumi",
+   22
+  ],
+  [
+   "Tanah longsor",
+   20
+  ],
+  [
+   "Kebakaran",
+   19
+  ],
+  [
+   "Lainnya",
+   5
+  ],
+  [
+   "Erupsi gunung api",
+   4
+  ],
+  [
+   "Kebakaran hutan dan lahan",
+   3
+  ],
+  [
+   "Gelombang pasang dan abrasi",
+   3
+  ],
+  [
+   "Gagal teknologi",
+   2
+  ],
+  [
+   "Epidemi dan wabah penyakit",
+   1
+  ],
+  [
+   "Kekeringan",
+   1
+  ]
+ ],
+ "n_catatan": 226,
+ "jenis_ket": "Jumlah catatan kejadian, bukan jumlah sekolah. Satu catatan rekap dapat merangkum beberapa kejadian sejenis di satu provinsi. Data per 28 Desember 2026."
+}

@@ -1,0 +1,18 @@
+{
+ "nama_situs": "Seknas SPAB",
+ "nama_panjang": "Sekretariat Nasional Satuan Pendidikan Aman Bencana",
+ "instansi": "Kementerian Pendidikan Dasar dan Menengah",
+ "unit": "Biro Umum dan Pengadaan Barang dan Jasa, Sekretariat Jenderal",
+ "alamat": "Jalan Jenderal Sudirman, Senayan, Jakarta 10270",
+ "email": "spab@kemendikdasmen.go.id",
+ "instagram": "https://www.instagram.com/seknasspab/",
+ "diperbarui": "2026-12-28",
+ "mode_darurat": {
+  "aktif": false,
+  "kejadian": "gempa-flores-2026",
+  "judul": "Tanggap darurat pendidikan: gempa bumi M7,7 Flores",
+  "pesan": "Satuan pendidikan di wilayah terdampak diminta melaporkan kondisi melalui formulir pendataan. Pembelajaran darurat mengacu pada SE Mendikdasmen Nomor 1 Tahun 2026.",
+  "formulir_pendataan": "",
+  "kontak_posko": "spab@kemendikdasmen.go.id"
+ }
+}
