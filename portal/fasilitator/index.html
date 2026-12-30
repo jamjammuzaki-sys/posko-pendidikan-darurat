@@ -207,7 +207,7 @@ function tandai(q, p) { const w = $(`[data-q="${q.k}"]`); if (!w) return; const 
 function periksaTahap(i) { let awal = null; TAHAP[i].q.forEach(q => { const p = periksa(q); tandai(q, p); if (p && !awal) awal = q; }); if (awal) { const w = $(`[data-q="${awal.k}"]`); w.scrollIntoView({ block: 'center' }); $('input,select,textarea', w).focus({ preventScroll: true }); } return !awal; }
 
 const PENGANTAR = `<section class="isi antar" aria-label="Pengantar">
-<p>Dalam rangka memperkuat pelaksanaan Program Satuan Pendidikan Aman Bencana (SPAB) di Indonesia, Sekretariat Nasional SPAB Kemendikdasmen dengan dukungan PREDIKT, Rumah Zakat, SCIIDN, PMI, Plan Indonesia, UNICEF, dan berbagai mitra lainnya mengundang Bapak/Ibu dan rekan-rekan untuk berpartisipasi dalam <b>Survei Nasional Pemetaan Fasilitator SPAB 2026</b>.</p>
+<p>Dalam rangka memperkuat pelaksanaan Program Satuan Pendidikan Aman Bencana (SPAB) di Indonesia, Sekretariat Nasional SPAB Kemendikdasmen dan BNPB, dengan dukungan PREDIKT, Rumah Zakat, SCIIDN, PMI, Plan Indonesia, UNICEF, dan berbagai mitra lainnya mengundang Bapak/Ibu dan rekan-rekan untuk berpartisipasi dalam <b>Survei Nasional Pemetaan Fasilitator SPAB 2026</b>.</p>
 <p>Survei ini bertujuan memetakan sebaran, pengalaman, kompetensi, serta kebutuhan peningkatan kapasitas fasilitator SPAB di seluruh Indonesia. Hasilnya akan diolah menjadi dashboard pemetaan untuk memudahkan identifikasi jejaring fasilitator sekaligus menjadi dasar penguatan implementasi SPAB ke depan.</p>
 <p>Pengisian dibuka sampai dengan <b>31 Januari 2027</b>. Informasi lebih lanjut dapat diperoleh melalui tim sekretariat di surel <a href="mailto:seknas.spab@gmail.com">seknas.spab@gmail.com</a>.</p></section>`;
 function halFormulir(fokus) {
