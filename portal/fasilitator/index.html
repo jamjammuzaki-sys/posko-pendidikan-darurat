@@ -43,6 +43,9 @@ p{margin:.5em 0;max-width:70ch}a{color:var(--biru)}button,input,select,textarea{
 .ba .g{grid-column:1/-1;height:10px;background:var(--k0);border-radius:0 4px 4px 0;overflow:hidden}.ba .g i{display:block;height:100%;background:var(--k3);border-radius:0 4px 4px 0}.ba [aria-pressed=true]{background:var(--soft);box-shadow:inset 0 0 0 2px var(--biru)}.ba [aria-pressed=true] .g i{background:var(--k5)}
 .catat{grid-column:1/-1;background:var(--soft);border-radius:10px;padding:12px 16px;margin:0 0 12px;max-width:none;font-size:15px}
 @media(max-width:820px){.sr-in{grid-template-columns:repeat(2,minmax(0,1fr))}.gr,.lebar .ba{grid-template-columns:minmax(0,1fr);grid-auto-flow:row;grid-template-rows:none}.tinggi{grid-row:auto}}
+/* infografis */
+.ig{margin-top:48px}.ig-p{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 16px}.ig-p button{min-height:44px;padding:8px 18px;border:0;border-radius:99px;background:var(--soft);color:var(--tua);font-weight:700}.ig-p button:hover{background:#d5eafa}.ig-p [aria-pressed=true]{background:var(--tua);color:#fff}
+#ig-g img{display:block;width:100%;max-width:540px;height:auto;aspect-ratio:4/5;border:1px solid var(--line);border-radius:12px}#ig-g .catat{max-width:540px}
 /* formulir */
 .terpilih{margin:8px 0 0;overflow-wrap:anywhere}.terpilih:empty{display:none}.terpilih button{border:0;background:none;color:var(--biru);font-weight:700;text-decoration:underline;min-height:44px;padding:0 8px}
 .cr{position:relative}.cr ul{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 4px);max-height:248px;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:6px;list-style:none;background:#fff;border:1.5px solid var(--biru);border-radius:10px;box-shadow:0 10px 26px #0c203833}.cr li{min-height:44px;padding:10px 12px;border-radius:7px;cursor:pointer;display:flex;align-items:center}.cr li.sorot,.cr li:hover{background:var(--soft)}.cr li[aria-selected=true]{font-weight:700;color:var(--tua)}.cr li.nihil{color:var(--mute);cursor:default;background:none}.cr input:disabled{background:#f1f5f9}.bt{scroll-margin-top:14px}
@@ -126,6 +129,7 @@ const TAHAP = [
  { j: 'Pengalaman fasilitasi', q: [
   { k: 'pernah', t: 'radio', l: 'Apakah Anda pernah memfasilitasi SPAB?', o: ['Sudah', 'Belum pernah'], kol: 1 },
   { k: 'tingkat', t: 'check', l: 'Di tingkat mana saja Anda pernah memfasilitasi SPAB?', o: ['Satuan Pendidikan', 'Kabupaten/Kota', 'Provinsi', 'Nasional', 'Internasional'], jika: sudah },
+  { k: 'nGuru', t: 'angka', l: 'Guru yang difasilitasi atau didampingi pada 2026', p: 'Perkiraan boleh.', b: 'dua', jika: sudah }, { k: 'nMurid', t: 'angka', l: 'Murid yang difasilitasi atau didampingi pada 2026', p: 'Perkiraan boleh.', b: 'dua', jika: sudah },
   { k: 'nSatdik', t: 'angka', l: 'Satuan pendidikan yang didampingi', b: 'tiga', jika: sudah }, { k: 'nProv', t: 'angka', l: 'Provinsi yang didampingi', b: 'tiga', jika: sudah }, { k: 'nKab', t: 'angka', l: 'Kabupaten/kota yang didampingi', b: 'tiga', jika: sudah },
   { k: 'jenisBeri', t: 'check', l: 'Jenis pelatihan yang diberikan', o: MATERI, lain: 1, jika: sudah },
   { k: 'kegiatan', t: 'area', l: 'Pelatihan, kegiatan, atau pendampingan yang pernah Anda selenggarakan atau fasilitasi', p: 'Contoh: Pelatihan SPAB bagi guru SD, 2025, Kota Padang, BPBD, fasilitator utama. Satu kegiatan per baris.', m: 3000, jika: sudah },
@@ -396,7 +400,7 @@ async function halPeta() {
   }
   if (!DATA.dim) DATA.dim = { provinsi: { basis: DATA.total, isi: Object.fromEntries(Object.entries(DATA.provinsi).map(([k, v]) => [k, v.n])) } };
   if (!DATA.total) { U.innerHTML = '<p class="isi kosong">Belum ada data yang masuk. Jadilah yang pertama mengisi pendataan.</p>'; return; }
-  FIL = {}; R = { n: DATA.total, dim: DATA.dim };
+  FIL = {}; R = { n: DATA.total, dim: DATA.dim, jangkauan: DATA.jangkauan };
   U.innerHTML = `<div class="isi pt">
   <p class="ringkas" id="ringkas" aria-live="polite"></p>
   <p class="kecil">Diperbarui ${new Date(DATA.diperbarui).toLocaleString('id-ID', { dateStyle: 'long', timeStyle: 'short' })}. Data berasal dari isian fasilitator. <button type="button" class="tk" id="ke-dir">Lihat direktori nama</button></p>
@@ -407,14 +411,16 @@ async function halPeta() {
   <div class="leg"><span><i style="background:var(--k0)"></i>Belum ada</span>${KELAS.map((k, i) => `<span><i style="background:var(--k${i + 1})"></i>${k[2]}</span>`).join('')}</div>
   <p class="kecil">Ketuk provinsi atau batang grafik untuk menyaring. Ketuk sekali lagi untuk melepasnya.</p>
   <div id="sorotan"></div><div id="grafik" class="gr"></div></div>
-  <p style="margin:26px 0 0"><button class="tb g" id="unduh">Unduh sebagai gambar</button></p>
+  <section class="ig" aria-labelledby="ig-j"><h2 id="ig-j">Infografis</h2><p class="kecil">Angkanya mengikuti data terbaru dan saringan yang Anda pilih.</p>
+  <div class="ig-p" role="group" aria-label="Pilih model infografis">${MODEL.map((m, i) => `<button type="button" data-model="${i}">${m.l}</button>`).join('')}</div>
+  <div id="ig-g"></div><p><button class="tb" id="unduh" disabled>Unduh gambar</button></p></section>
   <h2 id="dir" tabindex="-1" style="margin-top:48px">Direktori fasilitator</h2><p class="kecil">Hanya memuat fasilitator yang bersedia ditayangkan dan sudah diverifikasi. Untuk menghubungi fasilitator, silakan melalui seknas.spab@gmail.com.</p>
   <div style="margin:20px 0 16px"><label class="lb" for="s-cari">Cari nama, instansi, atau kabupaten/kota</label><input type="search" id="s-cari"></div>
   <div id="hasil"></div></div>`;
   $$('.peta path').forEach(p => { const n = WIL.prov[p.dataset.i].n; p.onclick = () => saring('provinsi', n); p.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); saring('provinsi', n); } }; });
   $$('[data-pilih]').forEach(s => s.onchange = () => saring(s.dataset.pilih, s.value, true));
   $('#s-cari').oninput = e => { pil.cari = e.target.value; batas = 30; direktori(); };
-  $('#unduh').onclick = unduhGambar;
+  $('#unduh').onclick = unduhGambar; $$('[data-model]').forEach(b => b.onclick = () => { model = +b.dataset.model; infografis(); });
   $('#ke-dir').onclick = () => { $('#dir').scrollIntoView({ block: 'start' }); $('#dir').focus({ preventScroll: true }); };
   pil.cari = ''; gambar();
 }
@@ -422,7 +428,7 @@ async function saring(k, v, tetap) {
   if (!v || (!tetap && FIL[k] === v)) delete FIL[k]; else FIL[k] = v;
   batas = 30;
   const no = ++giliran, kunci = JSON.stringify(Object.fromEntries(Object.entries(FIL).sort()));
-  if (!adaFil()) { R = { n: DATA.total, dim: DATA.dim }; return gambar(); }
+  if (!adaFil()) { R = { n: DATA.total, dim: DATA.dim, jangkauan: DATA.jangkauan }; return gambar(); }
   if (!INGAT[kunci]) {
     $('#papan').classList.add('muat'); $('#papan').setAttribute('aria-busy', 'true'); penanda();
     try { const h = await (await fetch(URL_DATA + '?f=' + encodeURIComponent(kunci))).json(); if (!h.ok) throw 0; INGAT[kunci] = h; }
@@ -445,13 +451,14 @@ function gambar() {
     ? (R.n ? `<b>${num(R.n)} fasilitator</b> cocok dengan saringan ini, dari ${num(DATA.total)} yang terdata.` : 'Tidak ada fasilitator yang cocok dengan saringan ini.')
     : `<b>${num(R.n)} fasilitator</b> terdata di ${ada} dari 38 provinsi. ${num(sd ?? Object.values(DATA.provinsi).reduce((a, b) => a + b.sudah, 0))} orang sudah pernah memfasilitasi SPAB.`;
   $$('.peta path').forEach(p => { const n = WIL.prov[p.dataset.i].n, j = pv[n] || 0, t = `${n}: ${num(j)} fasilitator`; p.setAttribute('fill', warna(j)); p.setAttribute('aria-label', t); p.setAttribute('aria-pressed', FIL.provinsi === n); $('title', p).textContent = t; p.classList.toggle('pilih', FIL.provinsi === n); });
-  sorotan(); grafik(); direktori();
+  sorotan(); grafik(); direktori(); infografis();
 }
 function sorotan() {
   const b = [], t = isiDim('topik'), l = isiDim('langkah'), kosong = 38 - Object.keys(isiDim('provinsi') || {}).length;
   if (t) { const [n, j] = urut('topik', t)[0] || []; if (j) b.push(['Paling dibutuhkan', n, `${num(j)} dari ${num(R.dim.topik.basis)} orang yang membutuhkan pelatihan lanjutan`]); }
   if (l && R.dim.langkah.basis) { const [n, j] = DIM.langkah.o.map(x => [x, l[x] || 0]).sort((a, c) => a[1] - c[1])[0]; b.push(['Paling jarang didampingi', n, `Baru ${num(j)} dari ${num(R.dim.langkah.basis)} orang yang pernah memfasilitasi`]); }
   if (!FIL.provinsi && isiDim('provinsi')) b.push(['Belum terjangkau', `${kosong} provinsi`, adaFil() ? 'Belum ada fasilitator yang cocok dengan saringan ini' : 'Belum ada fasilitator yang terdata']);
+  if (R.jangkauan) b.unshift(['Perkiraan jangkauan 2026', `${num(R.jangkauan.guru)} guru dan ${num(R.jangkauan.murid)} murid`, `Dijumlahkan dari isian ${num(R.jangkauan.orang)} fasilitator. Orang yang sama dapat terhitung lebih dari sekali`]);
   $('#sorotan').innerHTML = b.length ? `<dl class="so">${b.map(x => `<div><dt>${x[0]}</dt><dd><b>${esc(x[1])}</b><span>${x[2]}</span></dd></div>`).join('')}</dl>` : '';
 }
 function grafik() {
@@ -470,16 +477,69 @@ function direktori() {
   $('#hasil').innerHTML = (lain.length ? `<p class="catat">Direktori tidak ikut disaring menurut ${lain.map(k => (DIM[k].s || DIM[k].l).toLowerCase()).join(', ')}, karena data itu tidak ditayangkan per orang.</p>` : '') + (h.length ? `<p class="kecil">${num(h.length)} fasilitator</p><ul class="dir">${h.slice(0, batas).map(x => `<li><div><b>${esc(x.nama)}</b><span>${esc(x.instansi)}</span></div><div>${esc(x.kabkota)}<span>${esc(x.provinsi)}</span></div><div>${x.pernah === 'Sudah' ? `${num(x.nSatdik)} satuan pendidikan, ${num(x.nLangkah)} dari 13 langkah SPAB<span>${esc(x.materi.split('; ').join(', '))}</span>` : 'Belum pernah memfasilitasi'}</div></li>`).join('')}</ul>${h.length > batas ? '<p style="margin-top:18px"><button class="tb g" id="lagi">Tampilkan lagi</button></p>' : ''}` : `<p class="kosong">${DATA.direktori.length ? 'Tidak ada fasilitator yang cocok. Ubah kata kunci atau saringannya.' : 'Direktori terisi setelah data pertama diverifikasi.'}</p>`);
   if ($('#lagi')) $('#lagi').onclick = () => { batas += 30; direktori(); };
 }
-/* ---------- Infografis 1080 x 1350 sesuai saringan yang aktif ---------- */
-async function buatGambar() {
-  try { await document.fonts.load('800 60px "Plus Jakarta Sans"'); await document.fonts.load('500 26px "Plus Jakarta Sans"'); } catch (e) {}
-  const W = 1080, H = 1350, M = 64, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
-  const f = (b, s) => { x.font = `${b} ${s}px "Plus Jakarta Sans", system-ui, sans-serif`; }, css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-  const lipat = (t, l) => { const o = []; let s = ''; t.split(' ').forEach(k => { const c2 = s ? s + ' ' + k : k; if (x.measureText(c2).width > l && s) { o.push(s); s = k; } else s = c2; }); o.push(s); return o; };
-  const tulis = (t, px, py, l, lh, maks = 9) => { const b = lipat(t, l).slice(0, maks); b.forEach((s, i) => x.fillText(s, px, py + i * lh)); return py + b.length * lh; };
-  x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.textBaseline = 'alphabetic';
-  const logo = $$('#kaki img'); await Promise.all(logo.map(i => i.decode().catch(() => {})));
-  const taruh = (i, px, py, h) => { const w = h * i.naturalWidth / i.naturalHeight; x.drawImage(i, px, py, w, h); return px + w; };
+/* ---------- Infografis 1080 x 1350, digambar dari data dan saringan yang aktif ---------- */
+const PETAK = [ /* nama lengkap, label, kolom, baris, pulau */
+  ['Aceh', 'Aceh', 1, 1, 0], ['Sumatera Utara', 'Sumut', 2, 2, 0], ['Riau', 'Riau', 3, 2, 0], ['Kepulauan Riau', 'Kepri', 4, 2, 0], ['Sumatera Barat', 'Sumbar', 2, 3, 0], ['Jambi', 'Jambi', 3, 3, 0], ['Kepulauan Bangka Belitung', 'Babel', 5, 3, 0], ['Bengkulu', 'Bengkulu', 3, 4, 0], ['Sumatera Selatan', 'Sumsel', 4, 4, 0], ['Lampung', 'Lampung', 4, 5, 0],
+  ['Banten', 'Banten', 4, 6, 1], ['DKI Jakarta', 'Jakarta', 5, 6, 1], ['Jawa Barat', 'Jabar', 5, 7, 1], ['Jawa Tengah', 'Jateng', 6, 6, 1], ['DI Yogyakarta', 'DIY', 6, 7, 1], ['Jawa Timur', 'Jatim', 7, 6, 1], ['Bali', 'Bali', 8, 7, 2], ['Nusa Tenggara Barat', 'NTB', 9, 7, 2], ['Nusa Tenggara Timur', 'NTT', 10, 7, 2],
+  ['Kalimantan Barat', 'Kalbar', 6, 3, 3], ['Kalimantan Tengah', 'Kalteng', 7, 3, 3], ['Kalimantan Selatan', 'Kalsel', 7, 4, 3], ['Kalimantan Timur', 'Kaltim', 8, 3, 3], ['Kalimantan Utara', 'Kaltara', 8, 2, 3],
+  ['Gorontalo', 'Gorontalo', 10, 2, 4], ['Sulawesi Utara', 'Sulut', 11, 2, 4], ['Sulawesi Tengah', 'Sulteng', 10, 3, 4], ['Sulawesi Barat', 'Sulbar', 10, 4, 4], ['Sulawesi Selatan', 'Sulsel', 10, 5, 4], ['Sulawesi Tenggara', 'Sultra', 11, 4, 4],
+  ['Maluku Utara', 'Malut', 12, 2, 5], ['Maluku', 'Maluku', 12, 4, 5], ['Papua Barat Daya', 'Papua Brt. Daya', 13, 3, 6], ['Papua Barat', 'Papua Barat', 14, 3, 6], ['Papua', 'Papua', 15, 3, 6], ['Papua Tengah', 'Papua Tengah', 14, 4, 6], ['Papua Pegunungan', 'Papua Peg.', 15, 4, 6], ['Papua Selatan', 'Papua Selatan', 15, 5, 6]];
+const PULAU = ['Sumatera', 'Jawa', 'Bali dan Nusa Tenggara', 'Kalimantan', 'Sulawesi', 'Maluku', 'Papua'];
+const LANGKAH = [['Persiapan dan konsolidasi', 150, 430], ['Penilaian mandiri awal', 410, 430], ['Pelatihan guru dan komite', 670, 430], ['Pelatihan peserta didik', 915, 430], ['Pengkajian risiko bersama', 915, 645], ['Rencana aksi dan tim siaga', 670, 645], ['Penyusunan Protap/SOP', 410, 645], ['Simulasi secara teratur', 165, 645], ['Penilaian dan pengawasan rutin', 165, 860], ['Evaluasi rencana aksi', 410, 860], ['Tiga Pilar SPAB', 670, 860], ['Pendidikan dalam situasi darurat', 745, 1070], ['Pemulihan layanan pendidikan', 330, 1070]];
+const SEBUT = { 'Relawan Lembaga Non Pemerintah': 'relawan' };
+/* Angka tiap kategori tidak memakai saringan kategori itu sendiri, jadi keterangannya pun tidak */
+const ketSaring = kecuali => { const a = Object.entries(FIL).filter(([k]) => k !== kecuali); return a.length ? ' Saringan: ' + a.map(([k, v]) => `${DIM[k].s || DIM[k].l} ${v}`).join('; ') + '.' : ''; };
+const jml = (k, v) => FIL[k] ? (FIL[k] === v ? R.n : null) : (isiDim(k) ? isiDim(k)[v] || 0 : null);
+const MODEL = [
+  { l: 'Barisan orang', bisa: () => R.n >= 5 && jml('pernah', 'Sudah') !== null || FIL.pernah && R.n >= 5, gambar({ x, f, tulis, kaki, W, M }) {
+    const n = R.n, sd = jml('pernah', 'Sudah') || 0, u = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].find(z => n / z <= 240) || 5000;
+    x.fillStyle = '#ffc21a'; x.fillRect(0, 0, W, 1350); x.fillStyle = '#0c2038';
+    f(800, 72); x.fillText(`${num(n)} fasilitator SPAB,`, M, 124); x.fillText(`${num(sd)} sudah mendampingi`, M, 200);
+    f(500, 27); tulis(`Setiap gambar mewakili ${u === 1 ? 'satu' : 'sekitar ' + num(u)} orang yang mengisi pendataan.${ketSaring()}`, M, 254, W - 2 * M, 37, 2);
+    const jo = Math.ceil(n / u), isi = Math.round(sd / u), Y0 = 330, T = 590, L = W - 2 * M;
+    let kol = 8; while (kol < 40 && Math.ceil(jo / kol) * (L / kol * 1.55) > T) kol++;
+    const sel = L / kol, w = sel * .84, s = w / 52, tb = Math.ceil(jo / kol) * sel * 1.55;
+    const org = new Path2D('M13 14a13 13 0 1 0 26 0a13 13 0 1 0-26 0ZM6 78V46c0-10 8-17 20-17s20 7 20 17v32H33V56H19v22Z');
+    for (let i = 0; i < jo; i++) { x.save(); x.translate(M + (i % kol) * sel, Y0 + Math.floor(i / kol) * sel * 1.55); x.scale(s, s); x.fillStyle = i < isi ? '#0a469c' : '#fff'; x.fill(org); x.restore(); }
+    let ly = Math.min(Y0 + tb + 34, 970), lx = M; f(700, 26);
+    [[`${num(sd)} sudah memfasilitasi`, '#0a469c'], [`${num(n - sd)} belum pernah`, '#fff']].forEach(([t, w2]) => { x.fillStyle = w2; x.beginPath(); x.arc(lx + 13, ly - 9, 13, 0, 7); x.fill(); x.fillStyle = '#0c2038'; x.fillText(t, lx + 38, ly); lx += 38 + x.measureText(t).width + 40; });
+    x.fillRect(M, 1030, L, 3);
+    const fakta = [], by = jml('butuh', 'Ya'), tf = jml('pelatihan', 'Pelatihan Fasilitator SPAB (ToF)'), pr = !FIL.profesi && isiDim('profesi');
+    if (by !== null) fakta.push([`${num(by)} dari ${num(n)} orang`, 'membutuhkan pelatihan lanjutan.']);
+    if (tf !== null) fakta.push([`${num(tf)} orang`, 'pernah mengikuti Pelatihan Fasilitator SPAB (ToF).']);
+    if (pr) { const a = urut('profesi', pr).filter(z => z[0] !== 'Lainnya').slice(0, 2); if (a.length) fakta.push([a.map(([k, j]) => `${num(j)} ${SEBUT[k] || k.toLowerCase()}`).join(' dan '), 'menjadi kelompok profesi terbanyak.']); }
+    const lk = (L - 72) / 3; fakta.forEach(([a, b], i) => { const px = M + i * (lk + 36); f(800, 25); const y = tulis(a, px, 1082, lk, 33, 2); f(500, 25); tulis(b, px, y, lk, 33, 3); });
+    kaki('#fff');
+    return `${num(n)} fasilitator SPAB, ${num(sd)} di antaranya sudah mendampingi.`; } },
+  { l: 'Perjalanan 13 langkah', bisa: () => isiDim('langkah') && R.dim.langkah.basis >= 5, gambar({ x, f, lipat, tulis, kaki, W, M }) {
+    const d = R.dim.langkah, a = DIM.langkah.o.map(k => d.isi[k] || 0), mx = Math.max(...a, 1), pra = a.slice(0, 11).reduce((p, q) => p + q, 0) / 11, tipis = Math.max(a[11], a[12]) < pra * .6;
+    x.fillStyle = '#0a469c'; x.fillRect(0, 0, W, 1350); x.fillStyle = '#fff'; f(800, 66);
+    const ty = tulis(tipis ? 'Kuat di prabencana, menipis saat darurat' : 'Langkah SPAB yang sudah didampingi', M, 116, W - 2 * M, 70, 2);
+    x.fillStyle = '#d9ebfb'; f(500, 24); tulis(`Jumlah fasilitator yang pernah mendampingi tiap langkah, dari ${num(d.basis)} orang yang sudah memfasilitasi SPAB. Makin besar lingkaran, makin banyak orangnya.${ketSaring('langkah')}`, M, ty - 18, W - 2 * M, 33, 3);
+    x.strokeStyle = '#3f7fd0'; x.lineWidth = 16; x.lineCap = 'round'; x.stroke(new Path2D('M150 430H930Q1042 430 1042 537T930 645H150Q38 645 38 752T150 860H880Q990 860 990 965T880 1070H330'));
+    x.textAlign = 'center';
+    LANGKAH.forEach(([nama, cx, cy], i) => { const r = Math.max(24, 66 * Math.sqrt(a[i] / mx)); x.fillStyle = i > 10 ? '#ffc21a' : '#fff'; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill();
+      let h = Math.round(20 + r * .4); const t = num(a[i]); x.fillStyle = '#0c2038'; do f(800, h); while (x.measureText(t).width > r * 1.6 && --h > 12); x.fillText(t, cx, cy + h * .36);
+      x.fillStyle = '#fff'; f(700, 20); lipat(`${i + 1}. ${nama}`, 196).forEach((s, k) => x.fillText(s, cx, cy + r + 28 + k * 25)); });
+    x.fillStyle = '#ffc21a'; f(700, 24); x.fillText('Masa darurat', 745, 1012); x.fillText('Pascabencana', 330, 1012); x.textAlign = 'left';
+    kaki('#fff');
+    return `Jumlah fasilitator per langkah SPAB, dari ${num(d.basis)} orang: ${LANGKAH.map((z, i) => `${z[0]} ${num(a[i])}`).join(', ')}.`; } },
+  { l: 'Peta petak', bisa: () => isiDim('provinsi'), gambar({ x, f, css, lipat, tulis, kaki, W, M }) {
+    const pv = isiDim('provinsi'), tot = Object.values(pv).reduce((p, q) => p + q, 0), ko = PETAK.filter(p => !pv[p[0]]).length, sr = ketSaring('provinsi');
+    x.fillStyle = css('--tua'); f(800, 60);
+    const ty = tulis(ko ? `${ko} provinsi belum punya fasilitator yang ${sr ? 'cocok' : 'terdata'}` : 'Semua provinsi sudah punya fasilitator', M, 108, W - 2 * M, 66, 2);
+    x.fillStyle = css('--mute'); f(500, 25); tulis(`Satu petak untuk satu provinsi. Angka menunjukkan jumlah fasilitator, dari ${num(tot)} orang yang ${sr ? 'cocok' : 'terdata'}.${sr}`, M, ty - 14, W - 2 * M, 34, 3);
+    const lb = (W - 2 * M - 70) / 15, pl = Array(7).fill(0); x.textAlign = 'center';
+    PETAK.forEach(([n, l, k, b, p]) => { const j = pv[n] || 0, px = M + (k - 1) * (lb + 5), py = 330 + (b - 1) * 79, i = j ? KELAS.findIndex(z => j <= z[1]) + 1 : 0; pl[p] += j;
+      x.fillStyle = css('--k' + i); x.beginPath(); x.roundRect ? x.roundRect(px, py, lb, 74, 8) : x.rect(px, py, lb, 74); x.fill();
+      x.fillStyle = i > 2 ? '#fff' : i ? '#0c2038' : css('--mute'); f(700, 12); const t = l.includes(' ') ? lipat(l, lb - 4) : [l], y = py + (t.length > 1 ? 30 : 37); f(800, 27); x.fillText(num(j), px + lb / 2, y); let u = 13; do f(700, u); while (t.some(s => x.measureText(s).width > lb - 4) && --u > 9); t.forEach((s, q) => x.fillText(s, px + lb / 2, y + 18 + q * 14)); });
+    x.textAlign = 'left';
+    const a = PULAU.map((n, i) => [n, pl[i]]).sort((p, q) => q[1] - p[1]);
+    x.fillStyle = css('--ink'); f(800, 30); x.fillText(tot ? `${Math.round(a[0][1] / tot * 100)}% fasilitator berada di ${a[0][0]}` : 'Sebaran menurut pulau', M, 936);
+    a.forEach(([n, j], i) => { const y = 978 + i * 36; x.fillStyle = css('--ink'); f(500, 22); x.fillText(n, M, y); f(800, 22); x.textAlign = 'right'; x.fillText(num(j), W - M, y); x.textAlign = 'left'; x.fillStyle = css('--k0'); x.fillRect(M + 300, y - 16, 580, 18); x.fillStyle = css('--k3'); x.fillRect(M + 300, y - 16, tot ? 580 * j / tot : 0, 18); });
+    kaki('#eaf5fd');
+    return `Jumlah fasilitator per pulau: ${a.map(z => z.join(' ')).join(', ')}. ${ko} dari 38 provinsi belum ada.`; } },
+  { l: 'Peta dan kebutuhan', bisa: () => isiDim('provinsi'), gambar({ x, f, css, lipat, tulis, taruh, logo, W, M }) {
   let px = taruh(logo[0], M, 50, 44); taruh(logo[1], px + 34, 34, 76);
   x.fillStyle = css('--tua'); x.fillRect(0, 140, W, 226); x.fillStyle = '#fff'; f(800, 54); x.fillText('Peta Fasilitator SPAB', M, 220);
   f(500, 28); tulis(adaFil() ? `${num(R.n)} fasilitator. Saringan: ${Object.entries(FIL).map(([k, v]) => (DIM[k].s || DIM[k].l) + ' ' + v).join('; ')}` : $('#ringkas').textContent, M, 272, W - 2 * M, 38, 2);
@@ -493,12 +553,35 @@ async function buatGambar() {
   if (R.n < 5) { x.fillStyle = css('--mute'); f(500, 24); x.fillText('Rincian kelompok di bawah 5 orang tidak ditampilkan.', M, y0); }
   x.fillStyle = '#dbe6f0'; x.fillRect(M, 1238, W - 2 * M, 2); taruh(logo[2], M, 1258, 58); taruh(logo[3], M + 160, 1258, 58);
   x.fillStyle = css('--mute'); f(500, 19); x.textAlign = 'right'; x.fillText(`Data isian fasilitator, ${new Date(DATA.diperbarui).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}`, W - M, 1280); x.fillText('spab.kemendikdasmen.go.id', W - M, 1308); x.textAlign = 'left';
-  return c;
+    return `Peta ${num(R.n)} fasilitator SPAB, topik pelatihan yang dibutuhkan, dan profesinya.`; } }
+];
+/* Tiga model pertama bergantian menjadi tampilan awal setiap hari */
+let model = Math.floor((Date.now() / 36e5 + 7) / 24) % 3, noIg = 0, blobIg = null, urlIg = '';
+async function buatGambar(m) {
+  try { await Promise.all([500, 700, 800].map(b => document.fonts.load(b + ' 30px "Plus Jakarta Sans"'))); } catch (e) {}
+  const W = 1080, H = 1350, M = 64, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  const f = (b, s) => { x.font = `${b} ${s}px "Plus Jakarta Sans", system-ui, sans-serif`; }, css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const lipat = (t, l) => { const o = []; let s = ''; t.split(' ').forEach(k => { const c2 = s ? s + ' ' + k : k; if (x.measureText(c2).width > l && s) { o.push(s); s = k; } else s = c2; }); o.push(s); return o; };
+  const tulis = (t, px, py, l, lh, maks = 9) => { let b = lipat(t, l); if (b.length > maks) { b = b.slice(0, maks); b[maks - 1] += '…'; } b.forEach((s, i) => x.fillText(s, px, py + i * lh)); return py + b.length * lh; };
+  const logo = $$('#kaki img'); await Promise.all(logo.map(i => i.decode().catch(() => {})));
+  const taruh = (i, px, py, h) => { const w = h * i.naturalWidth / i.naturalHeight; x.drawImage(i, px, py, w, h); return px + w; };
+  const kaki = latar => { x.fillStyle = latar; x.fillRect(0, 1248, W, 102); const t = [38, 66, 56, 56], l = logo.slice(0, 4).map((i, k) => t[k] * i.naturalWidth / i.naturalHeight), sela = (W - 2 * M - 160 - l.reduce((a, b) => a + b, 0)) / 4; let px = M; l.forEach((w, k) => { taruh(logo[k], px, 1299 - t[k] / 2, t[k]); px += w + sela; });
+    x.fillStyle = css('--mute'); f(500, 18); x.textAlign = 'right'; x.fillText('Data isian', W - M, 1293); x.fillText(new Date(DATA.diperbarui).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }), W - M, 1317); x.textAlign = 'left'; };
+  x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.textBaseline = 'alphabetic';
+  return [c, m.gambar({ x, f, css, lipat, tulis, taruh, logo, kaki, W, H, M })];
 }
-async function unduhGambar() {
-  const b = $('#unduh'); b.disabled = true;
-  try { const c = await buatGambar(), u = await new Promise(ok => c.toBlob(ok, 'image/png')), a = document.createElement('a'); a.href = URL.createObjectURL(u); a.download = 'Infografis Fasilitator SPAB.png'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 9000); }
-  finally { b.disabled = false; }
+async function infografis() {
+  const no = ++noIg, m = MODEL[model], w = $('#ig-g'), b = $('#unduh');
+  $$('[data-model]').forEach((t, i) => t.setAttribute('aria-pressed', i === model)); b.disabled = true; blobIg = null;
+  if (!m.bisa()) { w.innerHTML = '<p class="catat">Model ini belum dapat ditampilkan karena orang yang cocok dengan saringan kurang dari 5. Kurangi saringannya.</p>'; return; }
+  const [c, alt] = await buatGambar(m), isi = await new Promise(ok => c.toBlob(ok, 'image/png'));
+  if (no !== noIg || !w.isConnected) return;
+  if (urlIg) URL.revokeObjectURL(urlIg);
+  blobIg = isi; urlIg = URL.createObjectURL(isi); w.innerHTML = `<img src="${urlIg}" width="1080" height="1350" alt="${esc(alt)}">`; b.disabled = false;
+}
+function unduhGambar() {
+  if (!blobIg) return;
+  const a = document.createElement('a'), u = URL.createObjectURL(blobIg); a.href = u; a.download = `Infografis Fasilitator SPAB - ${MODEL[model].l}.png`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 9000);
 }
 
 /* Tanpa tanda #, laman membuka formulir; setelah pendataan ditutup, membuka peta */
