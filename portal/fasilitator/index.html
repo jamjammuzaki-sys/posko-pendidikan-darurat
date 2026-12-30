@@ -90,12 +90,14 @@ if (window.top !== window.self) $$('.merek, .balik').forEach(a => { a.href = 'ht
 
 /* ---------- Butir pertanyaan, mengikuti formulir resmi Pendataan Fasilitator SPAB ---------- */
 const MATERI = ['Satuan Pendidikan Aman Bencana', 'Pendidikan dalam Situasi Darurat', 'Dukungan Psikologis Awal', 'Pengurangan Risiko Bencana', 'Perubahan Iklim'];
+const inti = o => o.replace(/^(Kabupaten|Kota)( Administrasi)? /, '');
+const SEMUA_KAB = [...WIL.prov.flatMap(p => p.kab).sort((a, b) => inti(a).localeCompare(inti(b), 'id') || a.localeCompare(b, 'id')), 'Luar Negeri'];
 const sudah = d => d.pernah === 'Sudah';
 const TAHAP = [
  { j: 'Persetujuan dan data diri', q: [
   { k: 'setuju', t: 'setuju', l: 'Persetujuan pemrosesan data pribadi' },
   { k: 'nama', l: 'Nama lengkap', ac: 'name', m: 120 },
-  { k: 'tempatLahir', l: 'Tempat lahir', b: 'dua', m: 80 }, { k: 'tglLahir', t: 'date', l: 'Tanggal lahir', b: 'dua', ac: 'bday' },
+  { k: 'tempatLahir', t: 'cari', l: 'Tempat lahir (kabupaten/kota)', b: 'dua', c: 'Ketik nama, misalnya Padang', o: () => SEMUA_KAB }, { k: 'tglLahir', t: 'date', l: 'Tanggal lahir', b: 'dua', ac: 'bday' },
   { k: 'jk', t: 'radio', l: 'Jenis kelamin', o: ['Laki-laki', 'Perempuan'], kol: 1 },
   { k: 'wa', t: 'tel', l: 'Nomor WhatsApp', b: 'dua', ac: 'tel', m: 20 }, { k: 'email', t: 'email', l: 'Alamat surel', b: 'dua', ac: 'email', m: 120 },
   { k: 'provinsi', t: 'cari', c: 'Ketik nama provinsi', l: 'Provinsi domisili', b: 'dua', o: () => WIL.prov.map(p => p.n) },
@@ -164,6 +166,7 @@ function periksa(q) {
   if (!tampil(q) || q.t === 'foto') return '';
   const v = nilai(q);
   if (!v && q.t === 'cari') return ($('#f-' + q.k) || {}).value ? 'Pilih dari daftar yang muncul.' : 'Pilih salah satu.';
+  if (q.t === 'cari' && !q.o(F.d).includes(v)) return 'Pilih dari daftar yang muncul.';
   if (!v) return q.ops ? '' : q.t === 'setuju' ? 'Centang persetujuan untuk melanjutkan.' : q.t === 'angka' ? 'Isi dengan angka. Tulis 0 jika belum ada.' : ['radio', 'select'].includes(q.t) ? 'Pilih salah satu.' : q.t === 'check' ? 'Pilih paling sedikit satu.' : q.t === 'date' ? 'Isi tanggalnya.' : 'Bagian ini perlu diisi.';
   if (q.t === 'check' && (F.d[q.k] || []).includes('Lainnya') && !(F.lain[q.k] || '').trim()) return 'Sebutkan pilihan lainnya.';
   if (q.t === 'angka' && !/^\d+$/.test(v)) return 'Gunakan angka saja, misalnya 12.';
@@ -267,11 +270,12 @@ const bersih = s => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 function cocok(opsi, ketik) {
   const c = bersih(ketik); if (!c) return opsi;
   const nilaiOpsi = o => {
-    const penuh = bersih(o), inti = penuh.replace(/^(kabupaten|kota)( administrasi)? /, ''), kata = penuh.split(' ');
-    if (inti.startsWith(c)) return 0;
+    const penuh = bersih(o), pokok = bersih(inti(o)), kata = penuh.split(' ');
+    if (pokok === c) return -1;
+    if (pokok.startsWith(c)) return 0;
     if (penuh.startsWith(c)) return 1;
     if (c.split(' ').every(x => kata.some(k => k.startsWith(x)))) return 2;
-    if (c.length > 1 && inti.split(' ').map(k => k[0]).join('').startsWith(c)) return 3;
+    if (c.length > 1 && pokok.split(' ').map(k => k[0]).join('').startsWith(c)) return 3;
     return penuh.includes(c) ? 4 : 9;
   };
   return opsi.map(o => [nilaiOpsi(o), o]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0]).map(x => x[1]);
@@ -301,7 +305,7 @@ U.addEventListener('focusin', e => {
 U.addEventListener('focusout', e => {
   const i = e.target; if (!('cr' in i.dataset)) return; crTutup(i);
   if (i.value === F.d[i.name]) return;
-  const h = i.value.trim() ? cocok(crTanya(i).o(F.d), i.value) : [], pas = h.length === 1 ? h[0] : h.find(o => bersih(o) === bersih(i.value));
+  const h = i.value.trim() ? cocok(crTanya(i).o(F.d), i.value) : [], sama = h.filter(o => bersih(inti(o)) === bersih(i.value)), pas = h.length === 1 ? h[0] : sama.length === 1 ? sama[0] : h.find(o => bersih(o) === bersih(i.value));
   if (pas) return crPilih(i, pas);
   const teks = i.value; F.d[i.name] = '';
   if (i.name === 'provinsi') { F.d.kabkota = ''; $('[data-q="kabkota"]').outerHTML = butir(SEMUA.find(x => x.k === 'kabkota')); }
