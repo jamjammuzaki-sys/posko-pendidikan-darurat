@@ -33,6 +33,7 @@ p{margin:.5em 0;max-width:70ch}a{color:var(--biru)}button,input,select,textarea{
 .dir{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.dir li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.3fr);gap:4px 24px;padding:16px 0;border-bottom:1px solid var(--line)}.dir b{font-size:17px}.dir span{display:block;color:var(--mute);font-size:15px}
 .kosong{padding:32px 0;color:var(--mute)}
 /* formulir */
+.terpilih{margin:8px 0 0;overflow-wrap:anywhere}.terpilih:empty{display:none}.terpilih button{border:0;background:none;color:var(--biru);font-weight:700;text-decoration:underline;min-height:44px;padding:0 8px}
 .cr{position:relative}.cr ul{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 4px);max-height:248px;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:6px;list-style:none;background:#fff;border:1.5px solid var(--biru);border-radius:10px;box-shadow:0 10px 26px #0c203833}.cr li{min-height:44px;padding:10px 12px;border-radius:7px;cursor:pointer;display:flex;align-items:center}.cr li.sorot,.cr li:hover{background:var(--soft)}.cr li[aria-selected=true]{font-weight:700;color:var(--tua)}.cr li.nihil{color:var(--mute);cursor:default;background:none}.cr input:disabled{background:#f1f5f9}.bt{scroll-margin-top:14px}
 .antar{padding-top:28px}.antar p{margin:0 0 .8em;max-width:78ch}.antar p:last-child{margin:0}
 .fm{display:grid;grid-template-columns:230px minmax(0,680px);gap:0 56px;padding-block:32px 64px}
@@ -122,6 +123,11 @@ const TAHAP = [
   { k: 'langkah', t: 'check', l: 'Langkah implementasi SPAB yang pernah Anda fasilitasi atau dampingi', jika: sudah, o: ['Persiapan dan Konsolidasi dengan Pihak Sekolah', 'Pengkajian dan Penilaian Mandiri di Awal Program', 'Pelatihan untuk Guru, Tenaga Kependidikan, dan Komite Sekolah', 'Pelatihan untuk Peserta Didik', 'Pengkajian Risiko Bencana Bersama', 'Penyusunan Rencana Aksi dan Pembentukan Tim Siaga Bencana Sekolah', 'Penyusunan Prosedur Tetap (Protap/SOP)', 'Melaksanakan Simulasi Secara Teratur', 'Melakukan Penilaian Mandiri dan Pengawasan Rutin', 'Evaluasi Pelaksanaan dan Pemutakhiran Rencana Aksi', 'Penyelenggaraan SPAB Pra Bencana (Tiga Pilar SPAB)', 'Penyelenggaraan Pendidikan dalam Situasi Darurat', 'Pemulihan Layanan Pendidikan Pascabencana'] },
   { k: 'foto', t: 'foto', l: 'Foto kegiatan', ops: 1, p: 'Paling banyak 3 foto. Hindari foto yang menampilkan wajah atau identitas peserta didik tanpa izin orang tua atau wali.', jika: sudah },
   { k: 'tautan', t: 'url', l: 'Tautan dokumentasi (foto/video)', ops: 1, m: 500, jika: sudah } ] },
+ { j: 'Kompetensi dan karya', q: [
+  { k: 'kompetensi', t: 'check', l: 'Kompetensi atau keahlian yang menonjol', ops: 1, mp: 3, lain: 1, o: ['Kajian risiko bencana', 'Penilaian keamanan bangunan sekolah', 'Penyusunan rencana aksi dan SOP', 'Perancangan simulasi', 'Pertolongan pertama', 'Dukungan psikososial anak', 'Pendidikan inklusif dan disabilitas', 'Integrasi kebencanaan dalam pembelajaran', 'Pengembangan media dan materi ajar', 'Pemetaan dan pengolahan data', 'Advokasi kebijakan dan regulasi daerah'] },
+  { k: 'produk', t: 'area', l: 'Produk pengetahuan atau inovasi yang pernah dibuat', ops: 1, m: 3000, p: 'Misalnya modul, buku, video, permainan, aplikasi, atau alat peraga. Contoh: Modul SPAB untuk PAUD, 2024, penulis utama. Satu produk per baris.' },
+  { k: 'produkTautan', t: 'url', l: 'Tautan produk', ops: 1, m: 500 },
+  { k: 'produkBerkas', t: 'berkas', l: 'Berkas produk', ops: 1, p: 'Satu berkas PDF atau gambar, paling besar 5 MB. Jika lebih besar, cukup isi tautannya. Berkas hanya dapat dibuka Sekretariat Nasional SPAB dan tidak ditayangkan.' } ] },
  { j: 'Kebutuhan dan kesediaan', q: [
   { k: 'butuh', t: 'radio', l: 'Apakah Anda membutuhkan pelatihan lanjutan terkait SPAB?', o: ['Ya', 'Tidak'], kol: 1 },
   { k: 'topik', t: 'check', l: 'Topik yang dibutuhkan', o: ['Fasilitas aman', 'Manajemen bencana di satuan pendidikan', 'Pendidikan pengurangan risiko bencana', 'Pendidikan dalam situasi darurat', 'Layanan dukungan psikososial'], lain: 1, jika: d => d.butuh === 'Ya' },
@@ -131,10 +137,10 @@ const TAHAP = [
 const SEMUA = TAHAP.flatMap(t => t.q);
 
 /* ---------- Keadaan. Draf hanya di sesi tab ini karena berisi data pribadi ---------- */
-const baru = () => ({ d: {}, lain: {}, foto: [], thp: 0, id: 'FAS-' + Array.from(crypto.getRandomValues(new Uint8Array(8)), x => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x % 32]).join('') });
+const baru = () => ({ d: {}, lain: {}, foto: [], berkas: null, thp: 0, id: 'FAS-' + Array.from(crypto.getRandomValues(new Uint8Array(8)), x => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x % 32]).join('') });
 let F = baru(), usai = null, mengirim = false;
 try { const s = JSON.parse(sessionStorage.getItem('fasilitator')); if (s && s.d) F = Object.assign(baru(), s); } catch (e) {}
-const simpan = () => { try { sessionStorage.setItem('fasilitator', JSON.stringify({ ...F, foto: [] })); } catch (e) {} };
+const simpan = () => { try { sessionStorage.setItem('fasilitator', JSON.stringify({ ...F, foto: [], berkas: null })); } catch (e) {} };
 const tampil = q => !q.jika || q.jika(F.d);
 /* nilai akhir sebuah butir sebagai teks */
 const nilai = q => {
@@ -152,12 +158,13 @@ function butir(q) {
   if (q.t === 'setuju') return grup(`<div class="pdp"><p>Sekretariat Nasional SPAB Kemendikdasmen mengumpulkan data identitas, kontak, riwayat pelatihan, dan pengalaman fasilitasi Bapak/Ibu untuk pemetaan fasilitator, penyusunan dashboard, dan perencanaan peningkatan kapasitas.</p><p>Data disimpan dan hanya dapat diakses oleh Sekretariat Nasional SPAB. Ringkasan teragregasi dapat dimanfaatkan bersama mitra pendukung tanpa membuka data kontak pribadi.</p><p>Bapak/Ibu dapat meminta akses, perbaikan, atau penghapusan data, serta menarik persetujuan, melalui seknas.spab@gmail.com. Data diproses sesuai UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi.</p></div><label class="op"><input type="checkbox" name="setuju" value="Ya" ${v === 'Ya' ? 'checked' : ''}>Saya telah membaca dan menyetujui</label>`);
   if (q.t === 'radio' || q.t === 'check') {
     const o = [...q.o, ...(q.lain ? ['Lainnya'] : [])], cek = x => q.t === 'check' ? (v || []).includes(x) : v === x;
-    return grup((q.t === 'check' ? '<span class="kecil pet">Boleh memilih lebih dari satu.</span>' : '') + `<div class="${q.kol ? 'dua' : ''}">` + o.map(x => `<label class="op"><input type="${q.t === 'check' ? 'checkbox' : 'radio'}" name="${q.k}" value="${esc(x)}" ${cek(x) ? 'checked' : ''}>${esc((q.tx || {})[x] || x)}</label>`).join('') + '</div>' + (q.lain ? `<input class="lain" type="text" maxlength="120" data-lain="${q.k}" aria-label="Sebutkan ${esc(q.l.toLowerCase())} lainnya" placeholder="Sebutkan" value="${esc(F.lain[q.k])}" ${cek('Lainnya') ? '' : 'hidden'}>` : ''));
+    return grup((q.t === 'check' ? `<span class="kecil pet">${q.mp ? `Pilih paling banyak ${q.mp}.` : 'Boleh memilih lebih dari satu.'}</span>` : '') + `<div class="${q.kol ? 'dua' : ''}">` + o.map(x => `<label class="op"><input type="${q.t === 'check' ? 'checkbox' : 'radio'}" name="${q.k}" value="${esc(x)}" ${cek(x) ? 'checked' : ''}>${esc((q.tx || {})[x] || x)}</label>`).join('') + '</div>' + (q.lain ? `<input class="lain" type="text" maxlength="120" data-lain="${q.k}" aria-label="Sebutkan ${esc(q.l.toLowerCase())} lainnya" placeholder="Sebutkan" value="${esc(F.lain[q.k])}" ${cek('Lainnya') ? '' : 'hidden'}>` : ''));
   }
   if (q.t === 'select') { const o = q.o(F.d); return satu(`<select ${a} ${o.length ? '' : 'disabled'}><option value="">${o.length ? 'Pilih' : 'Pilih provinsi terlebih dahulu'}</option>${o.map(x => `<option ${x === v ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>`); }
   if (q.t === 'cari') { const ada = q.o(F.d).length; return satu(`<div class="cr"><input type="text" id="${id}" name="${q.k}" data-cr role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="l-${q.k}" aria-describedby="e-${q.k}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${ada ? q.c : 'Pilih provinsi terlebih dahulu'}" ${ada ? '' : 'disabled'} value="${esc(v)}"><ul id="l-${q.k}" role="listbox" aria-label="${esc(q.l)}" hidden></ul></div>`); }
   if (q.t === 'area') return satu(`<textarea ${a}>${esc(v)}</textarea>`);
   if (q.t === 'foto') return `<div class="bt" data-q="foto"><label class="lb" for="f-foto">${lb}</label>${pet}<input type="file" id="f-foto" accept="image/*" multiple aria-describedby="e-foto"><div class="foto"></div>${err}</div>`;
+  if (q.t === 'berkas') return `<div class="bt" data-q="${q.k}"><label class="lb" for="${id}">${lb}</label>${pet}<input type="file" id="${id}" accept="application/pdf,image/*" aria-describedby="e-${q.k}"><p class="terpilih" id="t-berkas"></p>${err}</div>`;
   if (q.t === 'angka') return satu(`<input type="text" inputmode="numeric" maxlength="6" placeholder="0" ${a} value="${esc(v)}">`);
   return satu(`<input type="${q.t || 'text'}" ${a} ${q.t === 'date' ? 'min="1930-01-01" max="' + new Date().toLocaleDateString('sv') + '"' : ''} ${q.t === 'url' ? 'placeholder="https://"' : ''} value="${esc(v)}">`);
 }
@@ -167,12 +174,13 @@ function susun(qs) {
   return h + (buka ? '</div>' : '');
 }
 function periksa(q) {
-  if (!tampil(q) || q.t === 'foto') return '';
+  if (!tampil(q) || q.t === 'foto' || q.t === 'berkas') return '';
   const v = nilai(q);
   if (!v && q.t === 'cari') return ($('#f-' + q.k) || {}).value ? 'Pilih dari daftar yang muncul.' : 'Pilih salah satu.';
   if (q.t === 'cari' && !q.o(F.d).includes(v)) return 'Pilih dari daftar yang muncul.';
   if (!v) return q.ops ? '' : q.t === 'setuju' ? 'Centang persetujuan untuk melanjutkan.' : q.t === 'angka' ? 'Isi dengan angka. Tulis 0 jika belum ada.' : ['radio', 'select'].includes(q.t) ? 'Pilih salah satu.' : q.t === 'check' ? 'Pilih paling sedikit satu.' : q.t === 'date' ? 'Isi tanggalnya.' : 'Bagian ini perlu diisi.';
   if (q.t === 'check' && (F.d[q.k] || []).includes('Lainnya') && !(F.lain[q.k] || '').trim()) return 'Sebutkan pilihan lainnya.';
+  if (q.mp && F.d[q.k].length > q.mp) return `Pilih paling banyak ${q.mp}.`;
   if (q.maks && v.length > q.maks) return 'Pilihannya terlalu panjang untuk disimpan. Kurangi satu pilihan atau persingkat isian lainnya.'; /* batas di Kode.gs */
   if (q.t === 'angka' && !/^\d+$/.test(v)) return 'Gunakan angka saja, misalnya 12.';
   if (q.t === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'Periksa penulisan surel, misalnya nama@contoh.id.';
@@ -198,15 +206,24 @@ function halFormulir(fokus) {
   u.innerHTML = `${F.thp ? '' : PENGANTAR}<div class="isi fm"><ol class="langkah" aria-label="Tahap pengisian">${TAHAP.map((t, i) => `<li class="${i < F.thp ? 'lewat' : ''}" ${i === F.thp ? 'aria-current="step"' : ''}>${t.j}</li>`).join('')}</ol>
   <form novalidate><p class="kecil" style="margin:0 0 4px">Tahap ${F.thp + 1} dari ${TAHAP.length}</p><h2 tabindex="-1" style="margin-bottom:22px">${T.j}</h2>
   <div class="jebak" aria-hidden="true"><label>Situs<input name="situs" tabindex="-1" autocomplete="off"></label></div>
-  <div id="butir">${akhir ? ringkasan() : susun(T.q)}</div><p class="err" id="galat" role="alert" hidden></p>
+  <div id="butir">${akhir ? ringkasan() : susun(T.q)}</div><p class="err" id="galat" role="alert" hidden></p><p id="tunggu" role="status" hidden></p>
   <div class="aksi">${F.thp ? '<button type="button" class="tb g" id="balik">Kembali</button>' : '<span></span>'}<button class="tb ${akhir ? 'k' : ''}" id="maju">${akhir ? 'Kirim data' : 'Lanjut'}</button></div></form></div>`;
   gambarFoto();
   if (fokus) { scrollTo(0, $('.tab').getBoundingClientRect().top + scrollY); $('h2', u).focus({ preventScroll: true }); }
 }
 function ringkasan() {
-  return '<p>Periksa isian sebelum dikirim.</p>' + TAHAP.slice(0, -1).map((t, i) => `<div class="cek-j"><h3>${t.j}</h3><button type="button" data-ke="${i}">Ubah</button></div><dl class="cek">${t.q.filter(tampil).map(q => `<div><dt>${esc(q.t === 'setuju' ? 'Persetujuan data pribadi' : q.k === 'tayang' ? 'Bersedia ditayangkan' : q.l)}</dt><dd>${esc(q.t === 'foto' ? (F.foto.length ? F.foto.length + ' foto' : 'Tidak ada') : q.t === 'date' ? new Date(nilai(q) + 'T00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) : nilai(q).split('; ').join('\n') || 'Tidak ada')}</dd></div>`).join('')}</dl>`).join('');
+  return '<p>Periksa isian sebelum dikirim.</p>' + TAHAP.slice(0, -1).map((t, i) => `<div class="cek-j"><h3>${t.j}</h3><button type="button" data-ke="${i}">Ubah</button></div><dl class="cek">${t.q.filter(tampil).map(q => `<div><dt>${esc(q.t === 'setuju' ? 'Persetujuan data pribadi' : q.k === 'tayang' ? 'Bersedia ditayangkan' : q.l)}</dt><dd>${esc(q.t === 'foto' ? (F.foto.length ? F.foto.length + ' foto' : 'Tidak ada') : q.t === 'berkas' ? (F.berkas ? F.berkas.nama : 'Tidak ada') : q.t === 'date' ? new Date(nilai(q) + 'T00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) : nilai(q).split('; ').join('\n') || 'Tidak ada')}</dd></div>`).join('')}</dl>`).join('');
 }
-function gambarFoto() { const w = $('.foto'); if (w) w.innerHTML = F.foto.map((f, i) => `<div><img src="data:image/jpeg;base64,${f}" alt="Foto kegiatan ${i + 1}"><button type="button" data-hapus="${i}" aria-label="Hapus foto ${i + 1}">✕</button></div>`).join(''); }
+function gambarBerkas() { const w = $('#t-berkas'); if (w) w.innerHTML = F.berkas ? `<span>${esc(F.berkas.nama)}</span> <button type="button" data-buang>Hapus</button>` : ''; }
+/* PDF dikirim apa adanya; gambar diperkecil */
+async function bacaBerkas(f) {
+  if (f.type.startsWith('image/')) return { nama: f.name, isi: await kecilkan(f) };
+  if (f.size > 5 * 1024 * 1024) throw 'Berkas lebih dari 5 MB. Unggah ke Google Drive, lalu isi tautannya.';
+  const b = await new Promise((ok, gagal) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1] || ''); r.onerror = gagal; r.readAsDataURL(f); });
+  if (!b.startsWith('JVBER')) throw 'Gunakan berkas PDF atau gambar. Untuk jenis lain, isi tautannya.';
+  return { nama: f.name, isi: b };
+}
+function gambarFoto() { gambarBerkas(); const w = $('.foto'); if (w) w.innerHTML = F.foto.map((f, i) => `<div><img src="data:image/jpeg;base64,${f}" alt="Foto kegiatan ${i + 1}"><button type="button" data-hapus="${i}" aria-label="Hapus foto ${i + 1}">✕</button></div>`).join(''); }
 /* Foto diperkecil di perangkat; metadata lokasi ikut hilang */
 async function kecilkan(file) {
   const url = URL.createObjectURL(file);
@@ -238,6 +255,10 @@ U.addEventListener('change', async e => {
     for (const f of muat) { try { F.foto.push(await kecilkan(f)); } catch (x) { p = `Foto "${f.name}" tidak dapat dibaca. Gunakan JPG atau PNG.`; } }
     i.value = ''; gambarFoto(); tandai({ k: 'foto' }, p); return;
   }
+  if (i.id === 'f-produkBerkas') {
+    let p = ''; if (i.files[0]) { try { F.berkas = await bacaBerkas(i.files[0]); } catch (x) { p = typeof x === 'string' ? x : 'Berkas tidak dapat dibaca.'; } }
+    i.value = ''; gambarBerkas(); tandai({ k: 'produkBerkas' }, p); return;
+  }
   const q = SEMUA.find(x => x.k === i.name); if (!q || q.t === 'cari') return;
   if (q.t === 'setuju') F.d.setuju = i.checked ? 'Ya' : '';
   else if (q.t === 'check') { F.d[q.k] = $$(`input[name="${q.k}"]:checked`).map(x => x.value); if (i.value === 'Lainnya') { const l = $(`[data-lain="${q.k}"]`); l.hidden = !i.checked; if (i.checked) l.focus(); } }
@@ -249,6 +270,7 @@ U.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || mengirim) return;
   if (b.id === 'balik') { F.thp--; simpan(); halFormulir(1); }
   if (b.dataset.ke) { F.thp = +b.dataset.ke; simpan(); halFormulir(1); }
+  if ('buang' in b.dataset) { F.berkas = null; gambarBerkas(); }
   if (b.dataset.hapus) { F.foto.splice(+b.dataset.hapus, 1); gambarFoto(); tandai({ k: 'foto' }, ''); }
 });
 U.addEventListener('submit', async e => {
@@ -257,15 +279,16 @@ U.addEventListener('submit', async e => {
   const g = $('#galat'), kata = t => { g.textContent = t; g.hidden = !t; };
   const cacat = TAHAP.findIndex(t => t.q.some(periksa)); if (cacat >= 0) { F.thp = cacat; halFormulir(); periksaTahap(cacat); return; }
   if (PRATINJAU) return kata('Ini masih pratinjau, jadi data tidak dikirim. Laman perlu dihubungkan ke Drive Seknas SPAB terlebih dahulu.');
-  const kirim = { id: F.id, situs: $('[name=situs]').value, foto: sudah(F.d) ? F.foto : [] };
-  SEMUA.forEach(q => { if (q.t !== 'foto') kirim[q.k] = tampil(q) ? nilai(q) : ''; });
+  const kirim = { id: F.id, situs: $('[name=situs]').value, foto: sudah(F.d) ? F.foto : [], produkBerkas: F.berkas ? F.berkas.isi : '' };
+  SEMUA.forEach(q => { if (q.t !== 'foto' && q.t !== 'berkas') kirim[q.k] = tampil(q) ? nilai(q) : ''; });
   const t = $('#maju'); mengirim = true; t.disabled = true; t.textContent = 'Mengirim…'; kata('');
+  const n = $('#tunggu'); n.hidden = false; n.textContent = kirim.foto.length || kirim.produkBerkas ? 'Sedang mengunggah berkas, bisa sampai satu menit. Jangan tutup laman ini.' : 'Jangan tutup laman ini sampai muncul nomor pendataan.';
   try {
     /* text/plain agar peramban tidak mengirim pra-permintaan yang tidak didukung Apps Script */
     const r = await fetch(URL_DATA, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(kirim) }), h = await r.json();
     if (!h.ok) throw new Error(h.pesan);
     usai = h.id; F = baru(); try { sessionStorage.removeItem('fasilitator'); } catch (x) {} DATA = null; mengirim = false; halFormulir();
-  } catch (x) { kata(x instanceof TypeError || x instanceof SyntaxError ? 'Data belum terkirim. Periksa sambungan internet, lalu tekan Kirim data lagi. Isian Anda masih tersimpan di laman ini.' : x.message); t.disabled = false; t.textContent = 'Kirim data'; }
+  } catch (x) { kata(x instanceof TypeError || x instanceof SyntaxError ? 'Data belum terkirim. Periksa sambungan internet, lalu tekan Kirim data lagi. Isian Anda masih tersimpan di laman ini.' : x.message); t.disabled = false; t.textContent = 'Kirim data'; n.hidden = true; }
   mengirim = false;
 });
 
