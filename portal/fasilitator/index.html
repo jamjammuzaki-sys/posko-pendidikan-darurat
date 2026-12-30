@@ -108,7 +108,7 @@ const TAHAP = [
   { k: 'tahunLatih', t: 'select', l: 'Tahun pelatihan SPAB yang terakhir diikuti', o: () => [...Array.from({ length: 16 }, (_, i) => String(2026 - i)), 'Lainnya'] },
   { k: 'mulai', t: 'date', l: 'Tanggal mulai pelatihan', b: 'dua' }, { k: 'selesai', t: 'date', l: 'Tanggal selesai pelatihan', b: 'dua' },
   { k: 'lembaga', l: 'Lembaga yang melatih', m: 200 },
-  { k: 'jenisLatih', t: 'check', l: 'Jenis pelatihan SPAB yang pernah diikuti', o: ['Pelatihan Dasar SPAB', 'Pelatihan Fasilitator SPAB (ToF)', 'Pelatihan Pelatih SPAB (ToT)'], lain: 1 } ] },
+  { k: 'jenisLatih', t: 'check', l: 'Jenis pelatihan yang pernah diikuti', o: ['Pelatihan Dasar SPAB', 'Pelatihan Teknis SPAB', 'Pelatihan Fasilitator SPAB (ToF)', 'Pelatihan Pelatih SPAB (ToT)', 'Sekolah Siaga Bencana', 'Pendidikan dalam Situasi Darurat', 'Dukungan Psikologis Awal', 'Pengurangan Risiko Bencana', 'Simulasi dan Evakuasi', 'Perubahan Iklim', 'Desa Tangguh Bencana (Destana)'], lain: 1, maks: 300 } ] },
  { j: 'Pengalaman fasilitasi', q: [
   { k: 'pernah', t: 'radio', l: 'Apakah Anda pernah memfasilitasi SPAB?', o: ['Sudah', 'Belum pernah'], kol: 1 },
   { k: 'tingkat', t: 'check', l: 'Di tingkat mana saja Anda pernah memfasilitasi SPAB?', o: ['Satuan Pendidikan', 'Kabupaten/Kota', 'Provinsi', 'Nasional', 'Internasional'], jika: sudah },
@@ -169,6 +169,7 @@ function periksa(q) {
   if (q.t === 'cari' && !q.o(F.d).includes(v)) return 'Pilih dari daftar yang muncul.';
   if (!v) return q.ops ? '' : q.t === 'setuju' ? 'Centang persetujuan untuk melanjutkan.' : q.t === 'angka' ? 'Isi dengan angka. Tulis 0 jika belum ada.' : ['radio', 'select'].includes(q.t) ? 'Pilih salah satu.' : q.t === 'check' ? 'Pilih paling sedikit satu.' : q.t === 'date' ? 'Isi tanggalnya.' : 'Bagian ini perlu diisi.';
   if (q.t === 'check' && (F.d[q.k] || []).includes('Lainnya') && !(F.lain[q.k] || '').trim()) return 'Sebutkan pilihan lainnya.';
+  if (q.maks && v.length > q.maks) return `Persingkat isian lainnya, kurangi ${v.length - q.maks} huruf.`; /* batas di Kode.gs */
   if (q.t === 'angka' && !/^\d+$/.test(v)) return 'Gunakan angka saja, misalnya 12.';
   if (q.t === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'Periksa penulisan surel, misalnya nama@contoh.id.';
   if (q.t === 'tel' && !/^\+?\d{9,15}$/.test(v.replace(/[\s().-]/g, ''))) return 'Periksa nomornya, misalnya 081234567890.';
