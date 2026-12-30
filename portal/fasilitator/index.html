@@ -33,6 +33,7 @@ p{margin:.5em 0;max-width:70ch}a{color:var(--biru)}button,input,select,textarea{
 .dir{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.dir li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.3fr);gap:4px 24px;padding:16px 0;border-bottom:1px solid var(--line)}.dir b{font-size:17px}.dir span{display:block;color:var(--mute);font-size:15px}
 .kosong{padding:32px 0;color:var(--mute)}
 /* formulir */
+.cr{position:relative}.cr ul{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 4px);max-height:248px;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:6px;list-style:none;background:#fff;border:1.5px solid var(--biru);border-radius:10px;box-shadow:0 10px 26px #0c203833}.cr li{min-height:44px;padding:10px 12px;border-radius:7px;cursor:pointer;display:flex;align-items:center}.cr li.sorot,.cr li:hover{background:var(--soft)}.cr li[aria-selected=true]{font-weight:700;color:var(--tua)}.cr li.nihil{color:var(--mute);cursor:default;background:none}.cr input:disabled{background:#f1f5f9}.bt{scroll-margin-top:14px}
 .antar{padding-top:28px}.antar p{margin:0 0 .8em;max-width:78ch}.antar p:last-child{margin:0}
 .fm{display:grid;grid-template-columns:230px minmax(0,680px);gap:0 56px;padding-block:32px 64px}
 .langkah{list-style:none;margin:0;padding:0;position:sticky;top:20px;align-self:start}.langkah li{padding:10px 0 10px 16px;border-left:3px solid var(--line);color:var(--mute);font-weight:600}.langkah li.lewat{border-color:var(--biru);color:var(--ink)}.langkah li[aria-current]{border-color:var(--kuning);color:var(--tua);font-weight:800}
@@ -97,8 +98,8 @@ const TAHAP = [
   { k: 'tempatLahir', l: 'Tempat lahir', b: 'dua', m: 80 }, { k: 'tglLahir', t: 'date', l: 'Tanggal lahir', b: 'dua', ac: 'bday' },
   { k: 'jk', t: 'radio', l: 'Jenis kelamin', o: ['Laki-laki', 'Perempuan'], kol: 1 },
   { k: 'wa', t: 'tel', l: 'Nomor WhatsApp', b: 'dua', ac: 'tel', m: 20 }, { k: 'email', t: 'email', l: 'Alamat surel', b: 'dua', ac: 'email', m: 120 },
-  { k: 'provinsi', t: 'select', l: 'Provinsi domisili', b: 'dua', o: () => WIL.prov.map(p => p.n) },
-  { k: 'kabkota', t: 'select', l: 'Kabupaten/kota domisili', b: 'dua', o: d => (WIL.prov.find(p => p.n === d.provinsi) || { kab: [] }).kab },
+  { k: 'provinsi', t: 'cari', c: 'Ketik nama provinsi', l: 'Provinsi domisili', b: 'dua', o: () => WIL.prov.map(p => p.n) },
+  { k: 'kabkota', t: 'cari', c: 'Ketik nama, misalnya Bogor', l: 'Kabupaten/kota domisili', b: 'dua', o: d => (WIL.prov.find(p => p.n === d.provinsi) || { kab: [] }).kab },
   { k: 'profesi', t: 'check', l: 'Profesi', o: ['Guru', 'Tenaga Kependidikan', 'Pegawai Pemerintah', 'Pegawai Non Pemerintah', 'Relawan Lembaga Non Pemerintah'], lain: 1 },
   { k: 'instansi', l: 'Instansi', ac: 'organization', m: 160 } ] },
  { j: 'Riwayat pelatihan', q: [
@@ -148,6 +149,7 @@ function butir(q) {
     return grup((q.t === 'check' ? '<span class="kecil pet">Boleh memilih lebih dari satu.</span>' : '') + `<div class="${q.kol ? 'dua' : ''}">` + o.map(x => `<label class="op"><input type="${q.t === 'check' ? 'checkbox' : 'radio'}" name="${q.k}" value="${esc(x)}" ${cek(x) ? 'checked' : ''}>${esc((q.tx || {})[x] || x)}</label>`).join('') + '</div>' + (q.lain ? `<input class="lain" type="text" maxlength="120" data-lain="${q.k}" aria-label="Sebutkan ${esc(q.l.toLowerCase())} lainnya" placeholder="Sebutkan" value="${esc(F.lain[q.k])}" ${cek('Lainnya') ? '' : 'hidden'}>` : ''));
   }
   if (q.t === 'select') { const o = q.o(F.d); return satu(`<select ${a} ${o.length ? '' : 'disabled'}><option value="">${o.length ? 'Pilih' : 'Pilih provinsi terlebih dahulu'}</option>${o.map(x => `<option ${x === v ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>`); }
+  if (q.t === 'cari') { const ada = q.o(F.d).length; return satu(`<div class="cr"><input type="text" id="${id}" name="${q.k}" data-cr role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="l-${q.k}" aria-describedby="e-${q.k}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${ada ? q.c : 'Pilih provinsi terlebih dahulu'}" ${ada ? '' : 'disabled'} value="${esc(v)}"><ul id="l-${q.k}" role="listbox" aria-label="${esc(q.l)}" hidden></ul></div>`); }
   if (q.t === 'area') return satu(`<textarea ${a}>${esc(v)}</textarea>`);
   if (q.t === 'foto') return `<div class="bt" data-q="foto"><label class="lb" for="f-foto">${lb}</label>${pet}<input type="file" id="f-foto" accept="image/*" multiple aria-describedby="e-foto"><div class="foto"></div>${err}</div>`;
   if (q.t === 'angka') return satu(`<input type="text" inputmode="numeric" maxlength="6" placeholder="0" ${a} value="${esc(v)}">`);
@@ -161,6 +163,7 @@ function susun(qs) {
 function periksa(q) {
   if (!tampil(q) || q.t === 'foto') return '';
   const v = nilai(q);
+  if (!v && q.t === 'cari') return ($('#f-' + q.k) || {}).value ? 'Pilih dari daftar yang muncul.' : 'Pilih salah satu.';
   if (!v) return q.ops ? '' : q.t === 'setuju' ? 'Centang persetujuan untuk melanjutkan.' : q.t === 'angka' ? 'Isi dengan angka. Tulis 0 jika belum ada.' : ['radio', 'select'].includes(q.t) ? 'Pilih salah satu.' : q.t === 'check' ? 'Pilih paling sedikit satu.' : q.t === 'date' ? 'Isi tanggalnya.' : 'Bagian ini perlu diisi.';
   if (q.t === 'check' && (F.d[q.k] || []).includes('Lainnya') && !(F.lain[q.k] || '').trim()) return 'Sebutkan pilihan lainnya.';
   if (q.t === 'angka' && !/^\d+$/.test(v)) return 'Gunakan angka saja, misalnya 12.';
@@ -215,6 +218,7 @@ U.addEventListener('input', e => {
   const i = e.target;
   if (i.dataset.lain) { F.lain[i.dataset.lain] = i.value; return simpan(); }
   if (!i.name || i.name === 'situs') return;
+  if ('cr' in i.dataset) { crBuka(i, i.value); return; }
   if (['checkbox', 'radio'].includes(i.type) || i.tagName === 'SELECT') return;
   F.d[i.name] = i.value; simpan();
 });
@@ -226,11 +230,10 @@ U.addEventListener('change', async e => {
     for (const f of muat) { try { F.foto.push(await kecilkan(f)); } catch (x) { p = `Foto "${f.name}" tidak dapat dibaca. Gunakan JPG atau PNG.`; } }
     i.value = ''; gambarFoto(); tandai({ k: 'foto' }, p); return;
   }
-  const q = SEMUA.find(x => x.k === i.name); if (!q) return;
+  const q = SEMUA.find(x => x.k === i.name); if (!q || q.t === 'cari') return;
   if (q.t === 'setuju') F.d.setuju = i.checked ? 'Ya' : '';
   else if (q.t === 'check') { F.d[q.k] = $$(`input[name="${q.k}"]:checked`).map(x => x.value); if (i.value === 'Lainnya') { const l = $(`[data-lain="${q.k}"]`); l.hidden = !i.checked; if (i.checked) l.focus(); } }
   else F.d[q.k] = i.value;
-  if (q.k === 'provinsi') { F.d.kabkota = ''; const w = $('[data-q="kabkota"]'); w.outerHTML = butir(SEMUA.find(x => x.k === 'kabkota')); }
   if (q.k === 'pernah' || q.k === 'butuh') { $('#butir').innerHTML = susun(TAHAP[F.thp].q); gambarFoto(); $(`input[name="${q.k}"]:checked`).focus(); }
   tandai(q, $(`[data-q="${q.k}"]`).classList.contains('salah') ? periksa(q) : ''); simpan();
 });
@@ -256,6 +259,65 @@ U.addEventListener('submit', async e => {
     usai = h.id; F = baru(); try { sessionStorage.removeItem('fasilitator'); } catch (x) {} DATA = null; mengirim = false; halFormulir();
   } catch (x) { kata(x instanceof TypeError || x instanceof SyntaxError ? 'Data belum terkirim. Periksa sambungan internet, lalu tekan Kirim data lagi. Isian Anda masih tersimpan di laman ini.' : x.message); t.disabled = false; t.textContent = 'Kirim data'; }
   mengirim = false;
+});
+
+/* ---------- Kolom pencarian provinsi dan kabupaten/kota ---------- */
+const bersih = s => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+/* Cocok dengan awal nama, awal kata mana pun, singkatan (OKU, HSS), atau potongan nama */
+function cocok(opsi, ketik) {
+  const c = bersih(ketik); if (!c) return opsi;
+  const nilaiOpsi = o => {
+    const penuh = bersih(o), inti = penuh.replace(/^(kabupaten|kota)( administrasi)? /, ''), kata = penuh.split(' ');
+    if (inti.startsWith(c)) return 0;
+    if (penuh.startsWith(c)) return 1;
+    if (c.split(' ').every(x => kata.some(k => k.startsWith(x)))) return 2;
+    if (c.length > 1 && inti.split(' ').map(k => k[0]).join('').startsWith(c)) return 3;
+    return penuh.includes(c) ? 4 : 9;
+  };
+  return opsi.map(o => [nilaiOpsi(o), o]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+}
+const crTanya = i => SEMUA.find(q => q.k === i.name);
+function crBuka(i, ketik) {
+  const l = $('#l-' + i.name), h = cocok(crTanya(i).o(F.d), ketik);
+  l.innerHTML = h.map((o, n) => `<li role="option" id="o-${i.name}-${n}" aria-selected="${o === F.d[i.name]}">${esc(o)}</li>`).join('') || '<li class="nihil">Tidak ditemukan. Periksa ejaan atau provinsinya.</li>';
+  l.hidden = false; l.scrollTop = 0; i.setAttribute('aria-expanded', 'true'); crSorot(i, ketik && h.length ? 0 : -1);
+}
+function crSorot(i, n) {
+  const o = $$('#l-' + i.name + ' [role=option]'); o.forEach((x, m) => x.classList.toggle('sorot', m === n));
+  if (o[n]) { i.setAttribute('aria-activedescendant', o[n].id); o[n].scrollIntoView({ block: 'nearest' }); } else i.removeAttribute('aria-activedescendant');
+}
+function crTutup(i) { $('#l-' + i.name).hidden = true; i.setAttribute('aria-expanded', 'false'); i.removeAttribute('aria-activedescendant'); }
+function crPilih(i, o) {
+  const beda = F.d[i.name] !== o; F.d[i.name] = o; i.value = o; crTutup(i);
+  if (i.name === 'provinsi' && beda) { F.d.kabkota = ''; $('[data-q="kabkota"]').outerHTML = butir(SEMUA.find(x => x.k === 'kabkota')); }
+  tandai(crTanya(i), ''); simpan();
+}
+U.addEventListener('focusin', e => {
+  const i = e.target; if (!('cr' in i.dataset)) return;
+  i.select(); crBuka(i, '');
+  /* di ponsel, naikkan kolom agar daftar tidak tertutup papan ketik */
+  if (innerWidth < 821) i.closest('.bt').scrollIntoView({ block: 'start' });
+});
+U.addEventListener('focusout', e => {
+  const i = e.target; if (!('cr' in i.dataset)) return; crTutup(i);
+  if (i.value === F.d[i.name]) return;
+  const h = i.value.trim() ? cocok(crTanya(i).o(F.d), i.value) : [], pas = h.length === 1 ? h[0] : h.find(o => bersih(o) === bersih(i.value));
+  if (pas) return crPilih(i, pas);
+  const teks = i.value; F.d[i.name] = '';
+  if (i.name === 'provinsi') { F.d.kabkota = ''; $('[data-q="kabkota"]').outerHTML = butir(SEMUA.find(x => x.k === 'kabkota')); }
+  if (teks.trim()) tandai(crTanya(i), 'Pilih dari daftar yang muncul.'); simpan();
+});
+U.addEventListener('mousedown', e => { if (e.target.closest('.cr ul')) e.preventDefault(); });
+U.addEventListener('click', e => {
+  const o = e.target.closest('.cr [role=option]'); if (o) return crPilih($('input', o.closest('.cr')), o.textContent);
+  if ('cr' in e.target.dataset && $('#l-' + e.target.name).hidden) crBuka(e.target, '');
+});
+U.addEventListener('keydown', e => {
+  const i = e.target; if (!('cr' in i.dataset)) return;
+  const l = $('#l-' + i.name), o = $$('[role=option]', l), n = o.findIndex(x => x.classList.contains('sorot'));
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (l.hidden) return crBuka(i, ''); crSorot(i, Math.max(0, Math.min(o.length - 1, n + (e.key === 'ArrowDown' ? 1 : -1)))); }
+  else if (e.key === 'Enter' && !l.hidden) { e.preventDefault(); if (o[n]) crPilih(i, o[n].textContent); }
+  else if (e.key === 'Escape') crTutup(i);
 });
 
 /* ---------- Peta ---------- */
