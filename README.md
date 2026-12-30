@@ -3,7 +3,7 @@
 Edisi publik baca-saja untuk pemantauan satuan pendidikan terdampak bencana.
 Sekretariat Nasional SPAB, Kementerian Pendidikan Dasar dan Menengah.
 
-Halaman: https://jamjammuzaki-sys.github.io/posko-pendidikan-darurat/
+Halaman: https://spab.kemendikdasmen.go.id/web/dashboard/ppd/
 
 - Data adalah cuplikan per 27 Desember 2026 dan masih dapat berubah. Untuk kutipan resmi, gunakan publikasi Kemendikdasmen.
 - Data korban, identitas perorangan, kontak, nilai bantuan, dan laporan yang belum terverifikasi tidak dimuat.
