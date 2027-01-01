@@ -1,4 +1,5 @@
 [
+ {"nama": "Posko Pendidikan Darurat", "oleh": "Seknas SPAB", "guna": "Pantauan satuan pendidikan terdampak bencana: daftar sekolah, peta, dan progres penanganan.", "url": "https://spab.kemendikdasmen.go.id/web/dashboard/ppd/", "untuk": ["sekolah", "daerah", "mitra"]},
  {"nama": "InaRISK Personal", "oleh": "BNPB", "guna": "Evaluasi mandiri SPAB oleh satuan pendidikan dan informasi risiko lokasi sekolah.", "url": "https://inarisk.bnpb.go.id/", "untuk": ["sekolah", "daerah"]},
  {"nama": "Rapor Pendidikan", "oleh": "Kemendikdasmen", "guna": "Capaian indikator D.18 Kesiapsiagaan Bencana dan Perubahan Iklim per satuan pendidikan dan daerah.", "url": "https://raporpendidikan.kemendikdasmen.go.id/", "untuk": ["sekolah", "daerah"]},
  {"nama": "Dapodik", "oleh": "Kemendikdasmen", "guna": "Data pokok satuan pendidikan yang menjadi dasar pendataan sekolah terdampak.", "url": "https://dapo.kemendikdasmen.go.id/", "untuk": ["sekolah", "daerah"]},
